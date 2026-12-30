@@ -87,7 +87,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: Sophie-S-Z/neuroconsent@v0
+      - uses: Sophie-S-Z/neuroconsent@main
         with:
           path: neural-consent.yaml   # one or more paths, separated by spaces or new lines
 ```
