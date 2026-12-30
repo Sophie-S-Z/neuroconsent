@@ -1,0 +1,217 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "neuroconsent": {
+      "type": "number",
+      "const": 1,
+      "description": "Spec version. Always 1."
+    },
+    "dataset": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "contact": {
+          "type": "string",
+          "minLength": 3,
+          "description": "Email or URL for privacy requests."
+        }
+      },
+      "required": [
+        "name",
+        "contact"
+      ],
+      "additionalProperties": false
+    },
+    "signals": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "eeg",
+          "meg",
+          "ecog",
+          "intracortical",
+          "emg",
+          "peripheral-nerve",
+          "other-central",
+          "other-peripheral"
+        ]
+      },
+      "description": "Nervous system signals in the dataset."
+    },
+    "participants": {
+      "type": "object",
+      "properties": {
+        "count": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991
+        },
+        "residence": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "CA",
+                  "CO",
+                  "CT",
+                  "DE",
+                  "MT",
+                  "VT"
+                ]
+              },
+              {
+                "type": "string",
+                "const": "other"
+              }
+            ]
+          },
+          "description": "Where participants lived at collection. Use state codes, and 'other' for anywhere else."
+        },
+        "collected": {
+          "type": "object",
+          "properties": {
+            "start": {
+              "type": "string",
+              "format": "date",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+            },
+            "end": {
+              "type": "string",
+              "format": "date",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+            }
+          },
+          "required": [
+            "start",
+            "end"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "count",
+        "residence",
+        "collected"
+      ],
+      "additionalProperties": false
+    },
+    "identifiability": {
+      "type": "string",
+      "enum": [
+        "identifiable",
+        "pseudonymized",
+        "deidentified"
+      ],
+      "description": "deidentified means you also meet the state de-identification duties."
+    },
+    "research": {
+      "description": "Set when collection was human subjects research under 45 CFR 46 or 21 CFR 50/56.",
+      "type": "object",
+      "properties": {
+        "irb": {
+          "type": "string",
+          "minLength": 1,
+          "description": "IRB or ethics protocol number."
+        },
+        "institution": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "irb",
+        "institution"
+      ],
+      "additionalProperties": false
+    },
+    "consent": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "opt-in",
+            "opt-out",
+            "none"
+          ]
+        },
+        "form": {
+          "description": "Link to the consent form participants saw.",
+          "type": "string",
+          "format": "uri"
+        },
+        "covers": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "collection",
+              "research",
+              "commercial-use",
+              "redistribution",
+              "third-party-transfer",
+              "sale",
+              "storage-outside-us"
+            ]
+          }
+        },
+        "withdrawal": {
+          "description": "Email or URL to withdraw consent.",
+          "type": "string",
+          "minLength": 3
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "additionalProperties": false
+    },
+    "sharing": {
+      "default": {},
+      "type": "object",
+      "properties": {
+        "license": {
+          "type": "string"
+        },
+        "sale": {
+          "default": false,
+          "type": "boolean"
+        },
+        "third_parties": {
+          "default": false,
+          "type": "boolean"
+        },
+        "storage_outside_us": {
+          "default": false,
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "neuroconsent",
+    "dataset",
+    "signals",
+    "participants",
+    "identifiability",
+    "consent"
+  ],
+  "additionalProperties": false,
+  "$id": "https://raw.githubusercontent.com/Sophie-S-Z/neuroconsent/main/schema/neural-consent.schema.json",
+  "title": "neural-consent.yaml"
+}

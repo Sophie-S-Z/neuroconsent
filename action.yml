@@ -1,0 +1,13 @@
+name: NeuroConsent
+description: Check neural-consent.yaml files against US state neural data laws.
+author: Sophie-S-Z
+branding:
+  icon: shield
+  color: blue
+inputs:
+  path:
+    description: One or more neural-consent.yaml paths, separated by spaces or new lines.
+    default: neural-consent.yaml
+runs:
+  using: node24
+  main: dist/cli.cjs

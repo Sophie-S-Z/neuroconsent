@@ -1,0 +1,475 @@
+{
+  "as_of": "2026-12-30",
+  "states": {
+    "CO": {
+      "exemptions": [
+        {
+          "type": "nonprofit",
+          "exempt": "no",
+          "quote": "\"CONTROLLER\" MEANS A PERSON THAT, ALONE OR JOINTLY WITH OTHERS, DETERMINES THE PURPOSES FOR AND MEANS OF PROCESSING PERSONAL DATA.",
+          "cite": "C.R.S. § 6-1-1303(7)",
+          "url": "https://leg.colorado.gov/sites/default/files/2021a_190_signed.pdf",
+          "note": "No nonprofit exemption appears in the § 6-1-1304(2) list (checked against SB21-190 and the colorado.public.law listing of (2)(a)–(q), current through Fall 2025). Nonprofits meeting the thresholds are covered."
+        },
+        {
+          "type": "higher_education",
+          "exempt": "data-only",
+          "quote": "DATA MAINTAINED BY A STATE INSTITUTION OF HIGHER EDUCATION, AS DEFINED IN SECTION 23-18-102 (10), THE STATE, THE JUDICIAL DEPARTMENT OF THE STATE, OR A COUNTY, CITY AND COUNTY, OR MUNICIPALITY IF THE DATA IS COLLECTED, MAINTAINED, DISCLOSED, COMMUNICATED, AND USED AS AUTHORIZED BY STATE AND FEDERAL LAW FORNONCOMMERCIAL PURPOSES.",
+          "cite": "C.R.S. § 6-1-1304(2)(o)",
+          "url": "https://leg.colorado.gov/sites/default/files/2021a_190_signed.pdf",
+          "note": "Only state institutions, and only data used for noncommercial purposes as authorized by law. Private colleges and universities get no exemption. 'FORNONCOMMERCIAL' is the printed typo."
+        },
+        {
+          "type": "hipaa",
+          "exempt": "data-only",
+          "quote": "PROTECTED HEALTH INFORMATION THAT IS COLLECTED, STORED, AND PROCESSED BY A COVERED ENTITY OR ITS BUSINESS ASSOCIATES;",
+          "cite": "C.R.S. § 6-1-1304(2)(a)",
+          "url": "https://leg.colorado.gov/sites/default/files/2021a_190_signed.pdf",
+          "note": "Also (2)(h): information maintained in the same manner as PHI by a covered entity, business associate, health-care facility or provider. Non-PHI data held by a covered entity is not exempt."
+        },
+        {
+          "type": "human_subjects_research",
+          "exempt": "data-only",
+          "quote": "IDENTIFIABLE PRIVATE INFORMATION, AS DEFINED IN 45 CFR 46.102, FOR PURPOSES OF THE FEDERAL POLICY FOR THE PROTECTION OF HUMAN SUBJECTS PURSUANT TO 45 CFR 46; IDENTIFIABLE PRIVATE INFORMATION THAT IS COLLECTED AS PART OF HUMAN SUBJECTS RESEARCH PURSUANT TO THE ICH E6 GOOD CLINICAL PRACTICE GUIDELINE ISSUED BY THE INTERNATIONAL COUNCIL FOR HARMONISATION OF TECHNICAL REQUIREMENTS FOR PHARMACEUTICALS FOR HUMAN USE OR THE PROTECTION OF HUMAN SUBJECTS UNDER 21 CFR 50 AND 56; OR PERSONAL DATA USED OR SHARED IN RESEARCH CONDUCTED IN ACCORDANCE WITH ONE OR MORE OF THE CATEGORIES SET FORTH IN THIS SUBSECTION (2)(d);",
+          "cite": "C.R.S. § 6-1-1304(2)(d)",
+          "url": "https://leg.colorado.gov/sites/default/files/2021a_190_signed.pdf"
+        },
+        {
+          "type": "government",
+          "exempt": "data-only",
+          "quote": "DATA MAINTAINED BY A STATE INSTITUTION OF HIGHER EDUCATION, AS DEFINED IN SECTION 23-18-102 (10), THE STATE, THE JUDICIAL DEPARTMENT OF THE STATE, OR A COUNTY, CITY AND COUNTY, OR MUNICIPALITY IF THE DATA IS COLLECTED, MAINTAINED, DISCLOSED, COMMUNICATED, AND USED AS AUTHORIZED BY STATE AND FEDERAL LAW FORNONCOMMERCIAL PURPOSES.",
+          "cite": "C.R.S. § 6-1-1304(2)(o)",
+          "url": "https://leg.colorado.gov/sites/default/files/2021a_190_signed.pdf",
+          "note": "Colorado state and local government data used for noncommercial purposes. No exemption for federal or other states' agencies is written in."
+        }
+      ],
+      "employees_excluded": {
+        "value": true,
+        "quote": "(b) DOES NOT INCLUDE AN INDIVIDUAL ACTING IN A COMMERCIAL OR EMPLOYMENT CONTEXT, AS A JOB APPLICANT, OR AS A BENEFICIARY OF SOMEONE ACTING IN AN EMPLOYMENT CONTEXT.",
+        "cite": "C.R.S. § 6-1-1303(6)(b)",
+        "url": "https://leg.colorado.gov/sites/default/files/2021a_190_signed.pdf",
+        "note": "Covers employees, job applicants and B2B (commercial context). § 6-1-1304(2)(k) also exempts 'DATA MAINTAINED FOR EMPLOYMENT RECORDS PURPOSES'."
+      },
+      "consent_definition": {
+        "quote": "(5) \"CONSENT\" MEANS A CLEAR, AFFIRMATIVE ACT SIGNIFYING A CONSUMER'S FREELY GIVEN, SPECIFIC, INFORMED, AND UNAMBIGUOUS AGREEMENT, SUCH AS BY A WRITTEN STATEMENT, INCLUDING BY ELECTRONIC MEANS, OR OTHER CLEAR, AFFIRMATIVE ACTION BY WHICH THE CONSUMER SIGNIFIES AGREEMENT TO THE PROCESSING OF PERSONAL DATA. THE FOLLOWING DOES NOT CONSTITUTE CONSENT: (a) ACCEPTANCE OF A GENERAL OR BROAD TERMS OF USE OR SIMILAR DOCUMENT THAT CONTAINS DESCRIPTIONS OF PERSONAL DATA PROCESSING ALONG WITH OTHER, UNRELATED INFORMATION; (b) HOVERING OVER, MUTING, PAUSING, OR CLOSING A GIVEN PIECE OF CONTENT; AND (c) AGREEMENT OBTAINED THROUGH DARK PATTERNS.",
+        "cite": "C.R.S. § 6-1-1303(5)",
+        "url": "https://leg.colorado.gov/sites/default/files/2021a_190_signed.pdf"
+      },
+      "deidentified": {
+        "excluded": true,
+        "quote": "(b) DOES NOT INCLUDE DE-IDENTIFIED DATA OR PUBLICLY AVAILABLE INFORMATION.",
+        "cite": "C.R.S. § 6-1-1303(17)(b)",
+        "url": "https://leg.colorado.gov/sites/default/files/2021a_190_signed.pdf",
+        "note": "De-identified data (§ 6-1-1303(11)) requires reasonable measures, a public commitment not to re-identify, and contractual obligations on recipients."
+      },
+      "notes": "Quotes are from the signed session laws (caps = new text as printed), not the codified C.R.S. The 2023 CPA amendments and 2024–2025 bills (SB24-041, HB24-1130, SB25-276) did not change paragraphs (5), (6), (7), (11), (17) or § 6-1-1304(2) as far as their texts show."
+    },
+    "CA": {
+      "exemptions": [
+        {
+          "type": "nonprofit",
+          "exempt": "entity",
+          "quote": "(1) A sole proprietorship, partnership, limited liability company, corporation, association, or other legal entity that is organized or operated for the profit or financial benefit of its shareholders or other owners, that collects consumers’ personal information,",
+          "cite": "Cal. Civ. Code § 1798.140(d)(1)",
+          "url": "https://cppa.ca.gov/regulations/pdf/ccpa_statute.pdf",
+          "note": "Not an express exemption: nonprofits fall outside 'business'. § 1798.140(d)(2)–(4) (entities controlling or controlled by a business with common branding, joint ventures, voluntary certification) were not reviewed and may pull some nonprofits in."
+        },
+        {
+          "type": "higher_education",
+          "exempt": "no",
+          "quote": "(1) A sole proprietorship, partnership, limited liability company, corporation, association, or other legal entity that is organized or operated for the profit or financial benefit of its shareholders or other owners,",
+          "cite": "Cal. Civ. Code § 1798.140(d)(1)",
+          "url": "https://cppa.ca.gov/regulations/pdf/ccpa_statute.pdf",
+          "note": "No higher-education exemption. Public universities (government) and nonprofit private universities are outside 'business'; for-profit institutions meeting a threshold are covered."
+        },
+        {
+          "type": "hipaa",
+          "exempt": "data-only",
+          "quote": "(A) Medical information governed by the Confidentiality of Medical Information Act (Part 2.6 (commencing with Section 56) of Division 1) or protected health information that is collected by a covered entity or business associate governed by the privacy, security, and breach notification rules issued by the United States Department of Health and Human Services, Parts 160 and 164 of Title 45 of the Code of Federal Regulations,",
+          "cite": "Cal. Civ. Code § 1798.145(c)(1)(A)",
+          "url": "https://cppa.ca.gov/regulations/pdf/ccpa_statute.pdf",
+          "note": "§ 1798.145(c)(1)(B) extends to a provider or covered entity only 'to the extent the provider or covered entity maintains patient information in the same manner as medical information or protected health information'. Consumer neurotech data a covered entity holds outside HIPAA stays covered. § 1798.146(a)(1)–(3) repeats this."
+        },
+        {
+          "type": "human_subjects_research",
+          "exempt": "data-only",
+          "quote": "(C) Personal information collected as part of a clinical trial or other biomedical research study subject to, or conducted in accordance with, the Federal Policy for the Protection of Human Subjects, also known as the Common Rule, pursuant to good clinical practice guidelines issued by the International Council for Harmonisation or pursuant to human subject protection requirements of the United States Food and Drug Administration, provided that the information is not sold or shared in a manner not permitted by this subparagraph, and, if it is inconsistent, that participants be informed of that use and provide consent.",
+          "cite": "Cal. Civ. Code § 1798.145(c)(1)(C)",
+          "url": "https://cppa.ca.gov/regulations/pdf/ccpa_statute.pdf",
+          "note": "See also § 1798.146(a)(5) (research as defined in 45 CFR 164.501)."
+        },
+        {
+          "type": "government",
+          "exempt": "entity",
+          "quote": "(1) A sole proprietorship, partnership, limited liability company, corporation, association, or other legal entity that is organized or operated for the profit or financial benefit of its shareholders or other owners,",
+          "cite": "Cal. Civ. Code § 1798.140(d)(1)",
+          "url": "https://cppa.ca.gov/regulations/pdf/ccpa_statute.pdf",
+          "note": "By definition, not an express exemption: government agencies are not a for-profit 'business'."
+        }
+      ],
+      "employees_excluded": {
+        "value": false,
+        "quote": "(4) This subdivision shall become inoperative on January 1, 2023.",
+        "cite": "Cal. Civ. Code § 1798.145(m)(4); B2B: § 1798.145(n)(3)",
+        "url": "https://cppa.ca.gov/regulations/pdf/ccpa_statute.pdf",
+        "note": "'Consumer' is any California resident (§ 1798.140(i)). The employee/job applicant exemption (§ 1798.145(m)) and the B2B exemption (§ 1798.145(n)) both became inoperative on January 1, 2023. Employees, applicants and B2B contacts are consumers."
+      },
+      "consent_definition": {
+        "quote": "(h) “Consent” means any freely given, specific, informed, and unambiguous indication of the consumer’s wishes by which the consumer, or the consumer’s legal guardian, a person who has power of attorney, or a person acting as a conservator for the consumer, including by a statement or by a clear affirmative action, signifies agreement to the processing of personal information relating to the consumer for a narrowly defined particular purpose. Acceptance of a general or broad terms of use, or similar document, that contains descriptions of personal information processing along with other, unrelated information, does not constitute consent. Hovering over, muting, pausing, or closing a given piece of content does not constitute consent. Likewise, agreement obtained through use of dark patterns does not constitute consent.",
+        "cite": "Cal. Civ. Code § 1798.140(h)",
+        "url": "https://cppa.ca.gov/regulations/pdf/ccpa_statute.pdf"
+      },
+      "deidentified": {
+        "excluded": true,
+        "quote": "(3) “Personal information” does not include consumer information that is deidentified or aggregate consumer information.",
+        "cite": "Cal. Civ. Code § 1798.140(v)(3)",
+        "url": "https://cppa.ca.gov/regulations/pdf/ccpa_statute.pdf",
+        "note": "'Deidentified' is defined in § 1798.140(m)."
+      },
+      "notes": "All quotes from the CPPA consolidated statute PDF (effective 01/01/2025 update)."
+    },
+    "CT": {
+      "exemptions": [
+        {
+          "type": "nonprofit",
+          "exempt": "entity",
+          "quote": "(a) The provisions of sections 42-515 to 42-525, inclusive, as amended by this act, do not apply to any: [...] (3) nonprofit organization;",
+          "cite": "Conn. Gen. Stat. § 42-517(a)(3)",
+          "url": "https://prdext3.cga.ct.gov/2025/act/Pa/pdf/2025PA-00113-R00SB-01295-PA.PDF",
+          "note": "Entity exemption covers §§ 42-515 to 42-525 only. § 42-526 (consumer health data) is outside that range, so nonprofits may still be bound by the consumer-health-data rules. § 42-526 text was not fetched."
+        },
+        {
+          "type": "higher_education",
+          "exempt": "entity",
+          "quote": "(5) institution of higher education;",
+          "cite": "Conn. Gen. Stat. § 42-517(a)(5)",
+          "url": "https://prdext3.cga.ct.gov/2025/act/Pa/pdf/2025PA-00113-R00SB-01295-PA.PDF",
+          "note": "Defined in § 42-515(22): any person 'licensed or accredited to offer one or more programs of higher learning leading to one or more degrees'. Same § 42-526 caveat as nonprofits."
+        },
+        {
+          "type": "hipaa",
+          "exempt": "entity",
+          "quote": "(7) covered entity or business associate, as defined in 45 CFR 160.103;",
+          "cite": "Conn. Gen. Stat. § 42-517(a)(7); data: § 42-517(b)(1)",
+          "url": "https://prdext3.cga.ct.gov/2025/act/Pa/pdf/2025PA-00113-R00SB-01295-PA.PDF",
+          "note": "Entity-level. PHI is also exempt as data ('(1) Protected health information under HIPAA', § 42-517(b)(1))."
+        },
+        {
+          "type": "human_subjects_research",
+          "exempt": "data-only",
+          "quote": "(3) identifiable private information for purposes of the federal policy for the protection of human subjects under 45 CFR 46; (4) identifiable private information that is otherwise information collected as part of human subjects research pursuant to the good clinical practice guidelines issued by the International Council for Harmonization of Technical Requirements for Pharmaceuticals for Human Use; (5) personal data for purposes of the protection of human subjects under 21 CFR Parts 6, 50 and 56, or personal data used or shared in research, as defined in 45 CFR 164.501, that is conducted in accordance with the standards set forth in this subdivision and subdivisions (3) and (4) of this subsection, or other research conducted in accordance with applicable law;",
+          "cite": "Conn. Gen. Stat. § 42-517(b)(3)–(5)",
+          "url": "https://prdext3.cga.ct.gov/2025/act/Pa/pdf/2025PA-00113-R00SB-01295-PA.PDF"
+        },
+        {
+          "type": "government",
+          "exempt": "entity",
+          "quote": "(1) Body, authority, board, bureau, commission, district or agency of this state or of any political subdivision of this state;",
+          "cite": "Conn. Gen. Stat. § 42-517(a)(1)",
+          "url": "https://prdext3.cga.ct.gov/2025/act/Pa/pdf/2025PA-00113-R00SB-01295-PA.PDF",
+          "note": "Connecticut state and local bodies only."
+        }
+      ],
+      "employees_excluded": {
+        "value": true,
+        "quote": "\"Consumer\" does not include an individual acting in a commercial or employment context or as an employee, owner, director, officer or contractor of a company, partnership, sole proprietorship, nonprofit organization or government agency whose communications or transactions with the controller occur solely within the context of that individual's role with the company, partnership, sole proprietorship, nonprofit organization or government agency.",
+        "cite": "Conn. Gen. Stat. § 42-515(8)",
+        "url": "https://prdext3.cga.ct.gov/2025/act/Pa/pdf/2025PA-00113-R00SB-01295-PA.PDF",
+        "note": "§ 42-517(b)(15)(A) also exempts data processed 'in the course of an individual applying to, employed by or acting as an agent or independent contractor'."
+      },
+      "consent_definition": {
+        "quote": "(7) \"Consent\" means a clear affirmative act signifying a consumer's freely given, specific, informed and unambiguous agreement to allow the processing of personal data relating to the consumer. \"Consent\" may include a written statement, including by electronic means, or any other unambiguous affirmative action. \"Consent\" does not include (A) acceptance of general or broad terms of use or a similar document that contains descriptions of personal data processing along with other, unrelated information, (B) hovering over, muting, pausing or closing a given piece of content, or (C) agreement obtained through the use of dark patterns.",
+        "cite": "Conn. Gen. Stat. § 42-515(7)",
+        "url": "https://prdext3.cga.ct.gov/2025/act/Pa/pdf/2025PA-00113-R00SB-01295-PA.PDF"
+      },
+      "deidentified": {
+        "excluded": true,
+        "quote": "\"Personal data\" does not include de-identified data or publicly available information.",
+        "cite": "Conn. Gen. Stat. § 42-515(27)",
+        "url": "https://prdext3.cga.ct.gov/2025/act/Pa/pdf/2025PA-00113-R00SB-01295-PA.PDF",
+        "note": "Renumbered from (26) to (27) by PA 25-113 § 5."
+      },
+      "notes": "Text as amended by PA 25-113 §§ 5–7, each marked 'Effective July 1, 2026'. PA 25-113 § 7 removed the entity-level GLBA financial-institution exemption, moved GLBA to a data exemption ((b)(17)), and added (b)(18) for HIPAA limited data sets."
+    },
+    "DE": {
+      "exemptions": [
+        {
+          "type": "nonprofit",
+          "exempt": "no",
+          "quote": "(3) Any nonprofit organization dedicated exclusively to preventing and addressing insurance crime.",
+          "cite": "6 Del. C. § 12D-103(b)(3)",
+          "url": "https://delcode.delaware.gov/title6/c012d/index.html",
+          "note": "Only insurance-crime nonprofits are exempt. Other nonprofits meeting the thresholds are covered."
+        },
+        {
+          "type": "higher_education",
+          "exempt": "no",
+          "quote": "(1) Any regulatory, administrative, advisory, executive, appointive, legislative, or judicial body of the State or a political subdivision of the State, including any board, bureau, commission, agency of the State or a political subdivision of the State, but excluding any institution of higher education.",
+          "cite": "6 Del. C. § 12D-103(b)(1)",
+          "url": "https://delcode.delaware.gov/title6/c012d/index.html",
+          "note": "Public universities are expressly carved out of the government exemption, so higher education is covered."
+        },
+        {
+          "type": "hipaa",
+          "exempt": "data-only",
+          "quote": "(1) Protected health information under HIPAA.",
+          "cite": "6 Del. C. § 12D-103(c)(1)",
+          "url": "https://delcode.delaware.gov/title6/c012d/index.html",
+          "note": "No entity-level covered-entity exemption. From Jan. 1, 2027 the list adds (c)(15)–(18): device-manufacturer information for TPO, HCQIA information, HIPAA/Common Rule-derived de-identified data, and limited data sets."
+        },
+        {
+          "type": "human_subjects_research",
+          "exempt": "data-only",
+          "quote": "(3) Identifiable private information, as defined in 45 C.F.R. § 46.102, to the extent that it is used for purposes of the federal policy for the protection of human subjects pursuant to 45 C.F.R. Part 46. (4) Identifiable private information to the extent it is collected and used as part of human subjects research pursuant to the ICH E6 Good Clinical Practice Guideline issued by the International Council for Harmonisation of Technical Requirements for Pharmaceuticals for Human Use or the protection of human subjects under 21 C.F.R. Parts 50 and 56.",
+          "cite": "6 Del. C. § 12D-103(c)(3)–(4)",
+          "url": "https://delcode.delaware.gov/title6/c012d/index.html"
+        },
+        {
+          "type": "government",
+          "exempt": "entity",
+          "quote": "(1) Any regulatory, administrative, advisory, executive, appointive, legislative, or judicial body of the State or a political subdivision of the State, including any board, bureau, commission, agency of the State or a political subdivision of the State, but excluding any institution of higher education.",
+          "cite": "6 Del. C. § 12D-103(b)(1)",
+          "url": "https://delcode.delaware.gov/title6/c012d/index.html",
+          "note": "Delaware state and local bodies, except higher education."
+        }
+      ],
+      "employees_excluded": {
+        "value": true,
+        "quote": "“Consumer” does not include an individual acting in a commercial or employment context or as an employee, owner, director, officer, or contractor of a company, partnership, sole proprietorship, nonprofit organization, or government agency whose communications or transactions with the controller occur solely within the context of that individual’s role with the company, partnership, sole proprietorship, nonprofit organization, or government agency.",
+        "cite": "6 Del. C. § 12D-102(9) [eff. Jan. 1, 2027]; (8) before then",
+        "url": "https://delcode.delaware.gov/title6/c012d/index.html",
+        "note": "§ 12D-103(c)(11)a. also exempts employment-role data. From Jan. 1, 2027 that exemption adds 'except for personal data processed in connection with profiling and reports under § 12D-106(f)'."
+      },
+      "consent_definition": {
+        "quote": "“Consent” means a clear affirmative act signifying a consumer’s freely given, specific, informed and unambiguous agreement to allow the processing of personal data relating to the consumer. “Consent” may include a written statement, including by electronic means, or any other unambiguous affirmative action. “Consent” does not include any of the following: a. Acceptance of a general or broad terms of use or similar document that contains descriptions of personal data processing along with other, unrelated information. b. Hovering over, muting, pausing, or closing a given piece of content. c. Agreement obtained through the use of dark patterns.",
+        "cite": "6 Del. C. § 12D-102(8) [eff. Jan. 1, 2027]; (7) before then",
+        "url": "https://delcode.delaware.gov/title6/c012d/index.html"
+      },
+      "deidentified": {
+        "excluded": true,
+        "quote": "“Personal data” means any information that is linked or reasonably linkable to an identified or identifiable individual, and does not include de-identified data or publicly available information.",
+        "cite": "6 Del. C. § 12D-102(22) [eff. Jan. 1, 2027]; (21) before then",
+        "url": "https://delcode.delaware.gov/title6/c012d/index.html"
+      },
+      "notes": "Quotes are from the official Delaware Code online (delcode.delaware.gov). It shows both the version in force until Jan. 1, 2027 and the version effective Jan. 1, 2027 (85 Del. Laws c. 463). The 2027 version's § 12D-103(a) thresholds match laws.json (10,000 consumers; 5,000 consumers plus 20% of revenue from sales; third parties that acquire personal data). Until then they are 35,000 and 10,000 plus 20%. Paragraph numbers shift by one in 2027."
+    },
+    "VT": {
+      "exemptions": [
+        {
+          "type": "nonprofit",
+          "exempt": "no",
+          "quote": "(21) a nonprofit organization that is established to detect and prevent fraudulent acts in connection with insurance;",
+          "cite": "9 V.S.A. § 2415c(a)(21)",
+          "url": "https://legislature.vermont.gov/Documents/2026/Docs/ACTS/ACT145/ACT145%20As%20Enacted.pdf",
+          "note": "Only insurance-fraud nonprofits (and the (a)(22) enrollment-reporting nonprofit for specified processing) are exempt. Other nonprofits meeting the thresholds are covered."
+        },
+        {
+          "type": "higher_education",
+          "exempt": "no",
+          "quote": "(3) require an independent school as defined in 16 V.S.A. § 11(a)(8) or a private institution of higher education, as defined in 20 U.S.C. § 1001 et seq., to delete personal data or opt out of processing of personal data that would unreasonably interfere with the provision of education services by or the ordinary operation of the school or institution.",
+          "cite": "9 V.S.A. § 2415i(e)(3)",
+          "url": "https://legislature.vermont.gov/Documents/2026/Docs/ACTS/ACT145/ACT145%20As%20Enacted.pdf",
+          "note": "No exemption. Private institutions get only this limited relief from deletion and opt-out. Public institutions may fall under the § 2415c(a)(1) government exemption as state instrumentalities (inference, not stated)."
+        },
+        {
+          "type": "hipaa",
+          "exempt": "entity",
+          "quote": "(2)(A) a covered entity that is not a hybrid entity; (B) any health care component of a hybrid entity; or (C) a business associate;",
+          "cite": "9 V.S.A. § 2415c(a)(2)",
+          "url": "https://legislature.vermont.gov/Documents/2026/Docs/ACTS/ACT145/ACT145%20As%20Enacted.pdf",
+          "note": "Entity-level for non-hybrid covered entities and business associates. PHI is also exempt as data (§ 2415c(a)(18)). Hybrid entities are exempt only for their health care components."
+        },
+        {
+          "type": "human_subjects_research",
+          "exempt": "data-only",
+          "quote": "(6) information that identifies a consumer in connection with: (A) activities that are subject to the Federal Policy for the Protection of Human Subjects, codified as 45 C.F.R. Part 46 (HHS protection of human subjects) and in various other federal regulations; (B) activities that are subject to the protections provided in 21 C.F.R. Parts 50 (FDA clinical investigations protection of human subjects) and 56 (FDA clinical investigations institutional review boards); or (C) research conducted in accordance with the requirements set forth in subdivisions (A) and (B) of this subdivision (a)(6) or otherwise in accordance with applicable law;",
+          "cite": "9 V.S.A. § 2415c(a)(6)",
+          "url": "https://legislature.vermont.gov/Documents/2026/Docs/ACTS/ACT145/ACT145%20As%20Enacted.pdf"
+        },
+        {
+          "type": "government",
+          "exempt": "entity",
+          "quote": "(1) in the ordinary course of its operation, a federal, state, tribal, or local government entity or an instrumentality of the State;",
+          "cite": "9 V.S.A. § 2415c(a)(1)",
+          "url": "https://legislature.vermont.gov/Documents/2026/Docs/ACTS/ACT145/ACT145%20As%20Enacted.pdf",
+          "note": "Covers federal, any state, tribal and local governments."
+        }
+      ],
+      "employees_excluded": {
+        "value": true,
+        "quote": "(B) “Consumer” does not include an individual acting in a commercial or employment context or as an employee, owner, director, officer, or contractor of a company, partnership, sole proprietorship, nonprofit organization, or government agency whose communications or transactions with the controller occur solely within the context of that individual’s role with the company, partnership, sole proprietorship, nonprofit organization, or government agency.",
+        "cite": "9 V.S.A. § 2415a(b)(8)(B)",
+        "url": "https://legislature.vermont.gov/Documents/2026/Docs/ACTS/ACT145/ACT145%20As%20Enacted.pdf",
+        "note": "§ 2415c(a)(24)(A) also exempts employment-role data."
+      },
+      "consent_definition": {
+        "quote": "(7)(A) “Consent” means a clear affirmative act signifying a consumer’s freely given, specific, informed, and unambiguous agreement to allow the processing of personal data relating to the consumer. (B) “Consent” may include a written statement, including by electronic means, or any other unambiguous affirmative action. (C) “Consent” does not include: (i) acceptance of a general or broad terms of use or similar document that contains descriptions of personal data processing along with other, unrelated information; (ii) hovering over, muting, pausing, or closing a given piece of content; or (iii) agreement obtained through the use of dark patterns.",
+        "cite": "9 V.S.A. § 2415a(b)(7)",
+        "url": "https://legislature.vermont.gov/Documents/2026/Docs/ACTS/ACT145/ACT145%20As%20Enacted.pdf"
+      },
+      "deidentified": {
+        "excluded": true,
+        "quote": "(B) “Personal data” does not include deidentified data or publicly available information.",
+        "cite": "9 V.S.A. § 2415a(b)(35)(B)",
+        "url": "https://legislature.vermont.gov/Documents/2026/Docs/ACTS/ACT145/ACT145%20As%20Enacted.pdf",
+        "note": "'Deidentified data' is defined in § 2415a(b)(18); see § 2415h for duties."
+      },
+      "notes": "Act 145 of 2026, effective January 1, 2028. Subsection letter '(b)' for § 2415a follows laws.json. The PDF text shows the paragraph numbers, which were checked. § 2415b(b): the consumer-health-data provisions (§ 2415k) apply to any person doing business in Vermont, regardless of thresholds."
+    },
+    "MT": {
+      "exemptions": [
+        {
+          "type": "nonprofit",
+          "exempt": "no",
+          "quote": "(4) \"Entity\" means a partnership, corporation, association, or public or private organization of any character that: (a) offers consumer genetic testing products or services directly to a consumer; or (b) collects, uses, or analyzes genetic data.",
+          "cite": "Mont. Code Ann. § 30-23-102(4)",
+          "url": "https://archive.legmt.gov/bills/MCA/title_0300/chapter_0230/part_0010/section_0020/0300-0230-0010-0020.html",
+          "note": "Any organization 'of any character' is covered if it meets the genetic-data trigger. There is no nonprofit exemption."
+        },
+        {
+          "type": "higher_education",
+          "exempt": "no",
+          "quote": "(4) \"Entity\" means a partnership, corporation, association, or public or private organization of any character that:",
+          "cite": "Mont. Code Ann. § 30-23-102(4)",
+          "url": "https://archive.legmt.gov/bills/MCA/title_0300/chapter_0230/part_0010/section_0020/0300-0230-0010-0020.html",
+          "note": "No higher-education exemption. Public universities may be a 'governmental agency' (§ 30-23-102(8) includes any state 'institution'), but only 'uses by a governmental agency' are exempt."
+        },
+        {
+          "type": "hipaa",
+          "exempt": "data-only",
+          "quote": "(a) protected health information that is collected by a covered entity or business associate as those terms are defined in 45 CFR, parts 160 and 164, if separate informed consent related to the collection, use, and dissemination of genetic or neurotechnology data is obtained from the consumer, parent, guardian, or power of attorney, and the covered entity or business associate follows the policies under 30-23-104(6)(a) through (6)(d);",
+          "cite": "Mont. Code Ann. § 30-23-103(1)(a)",
+          "url": "https://archive.legmt.gov/bills/MCA/title_0300/chapter_0230/part_0010/section_0030/0300-0230-0010-0030.html",
+          "note": "Conditional: PHI is exempt only with separate informed consent and the § 30-23-104(6)(a)–(d) policies."
+        },
+        {
+          "type": "human_subjects_research",
+          "exempt": "no",
+          "quote": "(b) an entity when it is engaged only in collecting, using, or analyzing genetic data or biological samples in the context of scientific or clinical research conducted with the express consent of an individual and in accordance with: (i) the federal policy for the protection of human research subjects under 45 CFR, part 46, the good clinical practice guideline issued by the international council for harmonisation of technical requirements for pharmaceuticals for human use; or (ii) the United States food and drug administration policy for the protection of human subjects under 21 CFR, parts 50 and 56;",
+          "cite": "Mont. Code Ann. § 30-23-103(1)(b)",
+          "url": "https://archive.legmt.gov/bills/MCA/title_0300/chapter_0230/part_0010/section_0030/0300-0230-0010-0030.html",
+          "note": "The research exemption names only 'genetic data or biological samples'. SB 163 did not add neurotechnology data here, so IRB/FDA research on neural data gets no exemption on the text. For genetic research it is activity-based ('when it is engaged only in')."
+        },
+        {
+          "type": "government",
+          "exempt": "data-only",
+          "quote": "(c) uses by a governmental agency; or",
+          "cite": "Mont. Code Ann. § 30-23-103(1)(c)",
+          "url": "https://archive.legmt.gov/bills/MCA/title_0300/chapter_0230/part_0010/section_0030/0300-0230-0010-0030.html",
+          "note": "Use-based. § 30-23-103(2) still requires government collection or use of genetic or neurotechnology data to follow a specific state law or a search warrant or investigative subpoena."
+        }
+      ],
+      "employees_excluded": {
+        "value": false,
+        "quote": "(2) \"Consumer\" means an individual who is a resident of this state.",
+        "cite": "Mont. Code Ann. § 30-23-102(2)",
+        "url": "https://archive.legmt.gov/bills/MCA/title_0300/chapter_0230/part_0010/section_0020/0300-0230-0010-0020.html",
+        "note": "No employee or B2B exclusion. laws.json reports that § 30-23-105(2) bars disclosure to employers without express consent."
+      },
+      "consent_definition": {
+        "quote": "(5) \"Express consent\" means a consumer's affirmative response to a clear, meaningful, and prominent notice regarding the collection, use, or disclosure of genetic data for a specific purpose.",
+        "cite": "Mont. Code Ann. § 30-23-102(5)",
+        "url": "https://archive.legmt.gov/bills/MCA/title_0300/chapter_0230/part_0010/section_0020/0300-0230-0010-0020.html",
+        "note": "The definition still names only 'genetic data'. SB 163 did not add neurotechnology data, though § 30-23-104 applies express consent to 'genetic or neurotechnology data'. There is no terms-of-use or dark-pattern exclusion."
+      },
+      "deidentified": {
+        "excluded": "partial",
+        "quote": "(d) deidentified genetic data obtained from a third party to the extent that the data is used to conduct internal, medical, or scientific research.",
+        "cite": "Mont. Code Ann. § 30-23-103(1)(d)",
+        "url": "https://archive.legmt.gov/bills/MCA/title_0300/chapter_0230/part_0010/section_0030/0300-0230-0010-0030.html",
+        "note": "There is no general de-identified-data carve-out. This exemption covers only de-identified genetic data from a third party used for research. De-identified neurotechnology data is not mentioned."
+      },
+      "notes": "Codified MCA 2025 (archive.legmt.gov). History: amd. Ch. 345, L. 2025 (SB 163). The law reaches only an 'entity' that offers genetic testing or collects, uses or analyzes genetic data (laws.json coverage gap)."
+    }
+  },
+  "ca_extra": {
+    "sec_1798_121_d": {
+      "quote": "(d) Sensitive personal information that is collected or processed without the purpose of inferring characteristics about a consumer is not subject to this section, as further defined in regulations adopted pursuant to subparagraph (C) of paragraph (18) of subdivision (a) of Section 1798.185, and shall be treated as personal information for purposes of all other sections of this act, including Section 1798.100.",
+      "cite": "Cal. Civ. Code § 1798.121(d)",
+      "url": "https://cppa.ca.gov/regulations/pdf/ccpa_statute.pdf"
+    },
+    "sec_1798_135_limit_link": {
+      "quote": "(a) A business that sells or shares consumers’ personal information or uses or discloses consumers’ sensitive personal information for purposes other than those authorized by subdivision (a) of Section 1798.121 shall, in a form that is reasonably accessible to consumers: [...] (2) Provide a clear and conspicuous link on the business’ internet homepages, titled “Limit the Use of My Sensitive Personal Information,” that enables a consumer, or a person authorized by the consumer, to limit the use or disclosure of the consumer’s sensitive personal information to those uses authorized by subdivision (a) of Section 1798.121. (3) At the business’ discretion, utilize a single, clearly labeled link on the business’ internet homepages, in lieu of complying with paragraphs (1) and (2), if that link easily allows a consumer to opt out of the sale or sharing of the consumer’s personal information and to limit the use or disclosure of the consumer’s sensitive personal information.",
+      "cite": "Cal. Civ. Code § 1798.135(a)(2)–(3)",
+      "url": "https://cppa.ca.gov/regulations/pdf/ccpa_statute.pdf",
+      "note": "§ 1798.135(b)(1): the link is not required if the business honors an opt-out preference signal that also limits use of sensitive personal information."
+    },
+    "sec_1798_121_a_notice": {
+      "quote": "A business that uses or discloses a consumer’s sensitive personal information for purposes other than those specified in this subdivision shall provide notice to consumers, pursuant to subdivision (a) of Section 1798.135, that this information may be used, or disclosed to a service provider or contractor, for additional, specified purposes and that consumers have the right to limit the use or disclosure of their sensitive personal information.",
+      "cite": "Cal. Civ. Code § 1798.121(a)",
+      "url": "https://cppa.ca.gov/regulations/pdf/ccpa_statute.pdf"
+    }
+  },
+  "co_extra": {
+    "sensitive_data_24": {
+      "quote": "(24) \"Sensitive data\" means: (a) PERSONAL DATA REVEALING RACIAL OR ETHNIC ORIGIN, RELIGIOUS BELIEFS, A MENTAL OR PHYSICAL HEALTH CONDITION OR DIAGNOSIS, SEX LIFE OR SEXUAL ORIENTATION, OR CITIZENSHIP OR CITIZENSHIP STATUS; (b) Genetic or biometric data that may be processed for the purpose of uniquely identifying an individual; or (c) Personal data from a known child; or (d) Biological data; OR (e) PRECISE GEOLOCATION DATA.",
+      "cite": "C.R.S. § 6-1-1303(24)",
+      "url": "https://content.leg.colorado.gov/sites/default/files/documents/2025A/bills/sl/2025a_sl_240.pdf",
+      "sources": [
+        "https://leg.colorado.gov/sites/default/files/2021a_190_signed.pdf",
+        "https://leg.colorado.gov/sites/default/files/2024a_1058_signed.pdf",
+        "https://content.leg.colorado.gov/sites/default/files/documents/2025A/bills/sl/2025a_sl_240.pdf"
+      ],
+      "note": "Assembled from three session laws: (a) from SB21-190; (b)–(d) as amended by HB24-1058; (c)–(e) as amended by SB25-276 § 19 (approved May 23, 2025), which added (e) precise geolocation data (new § 6-1-1303(17.4); repealed SB24-041's (17.5)). Casing follows each source. This is not a codified-text quote; confirm against the current C.R.S. SB25-276 § 20 also amended § 6-1-1308(7) to read 'A controller shall not process OR SELL a consumer's sensitive data without first obtaining the consumer's consent'."
+    },
+    "biological_data_2_5": {
+      "quote": "(2.5) \"BIOLOGICAL DATA\" MEANS DATA GENERATED BY THE TECHNOLOGICAL PROCESSING, MEASUREMENT, OR ANALYSIS OF AN INDIVIDUAL'S BIOLOGICAL, GENETIC, BIOCHEMICAL, PHYSIOLOGICAL, OR NEURAL PROPERTIES, COMPOSITIONS, OR ACTIVITIES OR OF AN INDIVIDUAL'S BODY OR BODILY FUNCTIONS, WHICH DATA IS USED OR INTENDED TO BE USED, SINGLY OR IN COMBINATION WITH OTHER PERSONAL DATA, FOR IDENTIFICATION PURPOSES. \"BIOLOGICAL DATA\" INCLUDES NEURAL DATA.",
+      "cite": "C.R.S. § 6-1-1303(2.5)",
+      "url": "https://leg.colorado.gov/sites/default/files/2024a_1058_signed.pdf"
+    },
+    "threshold_changes": {
+      "changed_numeric_thresholds": false,
+      "summary": "No 2024–2026 bill found that changes the 100,000 / 25,000 numbers. Two bills changed § 6-1-1304(1)'s structure: (1) SB24-041 (Ch. 296, approved May 31, 2024) says the thresholds apply to 'This part 13, OTHER THAN SECTIONS 6-1-1305.5, 6-1-1308.5, AND 6-1-1309.5'. Those minors' sections and §§ 6-1-1309.5 to 6-1-1313 apply to any controller doing business in or targeting Colorado. (2) HB24-1130 (effective July 1, 2025) adds coverage for a controller that 'CONTROLS OR PROCESSES ANY AMOUNT OF BIOMETRIC IDENTIFIERS OR BIOMETRIC DATA REGARDLESS OF THE AMOUNT', limited to biometric data. The two bills number their new paragraphs differently ((1)(a)/(1)(b)), and the codified harmonization was not seen. Neural data is not biometric data as defined, so the HB24-1130 no-threshold rule does not on its face reach neural data.",
+      "quotes": [
+        {
+          "quote": "(a) This part 13, OTHER THAN SECTIONS 6-1-1305.5, 6-1-1308.5, AND 6-1-1309.5, applies to a controller that:",
+          "cite": "SB24-041 § 3, amending C.R.S. § 6-1-1304(1)",
+          "url": "https://leg.colorado.gov/sites/default/files/documents/2024A/bills/sl/2024a_sl_296.pdf"
+        },
+        {
+          "quote": "(b) CONTROLS OR PROCESSES ANY AMOUNT OF BIOMETRIC IDENTIFIERS OR BIOMETRIC DATA REGARDLESS OF THE AMOUNT OF BIOMETRIC IDENTIFIERS OR BIOMETRIC DATA CONTROLLED OR PROCESSED ANNUALLY; EXCEPT THAT A CONTROLLER THAT MEETS THE QUALIFICATIONS OF THIS SUBSECTION (1)(b) BUT DOES NOT MEET THE QUALIFICATIONS OF SUBSECTION (1)(a) OF THIS SECTION SHALL COMPLY WITH THIS PART 13 ONLY FOR THE PURPOSES OF A BIOMETRIC IDENTIFIER OR BIOMETRIC DATA THAT THE CONTROLLER COLLECTS AND PROCESSES.",
+          "cite": "HB24-1130 § 4, amending C.R.S. § 6-1-1304(1)",
+          "url": "https://leg.colorado.gov/sites/default/files/2024a_1130_signed.pdf"
+        }
+      ]
+    },
+    "neural_rule_changes_2025_2026": {
+      "changed": false,
+      "summary": "2025: SB25-276 changed the sensitive-data list (added precise geolocation) and the consent duty (consent also needed to SELL sensitive data). It did not change § 6-1-1303(2.5) or (16.7). No 2025 bill amending the neural or biological data definitions was found. 2026: the Legislative Council Staff 2026 IT/AI summary lists no CPA amendment touching neural data or thresholds (SB26-189 rewrote the AI Act; SB26-051 and HB26-1263 concern minors). This rests on that summary and web searches, not a full review of 2026 session laws.",
+      "sources": [
+        "https://content.leg.colorado.gov/sites/default/files/documents/2025A/bills/sl/2025a_sl_240.pdf",
+        "https://content.leg.colorado.gov/sites/default/files/r25-432_update_data_privacy_issue_brief_.pdf",
+        "https://content.leg.colorado.gov/sites/default/files/r26-580-summary-of-it-and-ai-legislation-accessible.pdf"
+      ]
+    }
+  },
+  "ca_emp": {
+    "verified": false,
+    "source": "https://legiscan.com/CA/text/AB1883/id/3461142/California-2025-AB1883-Chaptered.html",
+    "chapter": "Ch. 853, Stats. 2026. Header seen on LegiScan's chaptered HTML: 'Approved by Governor September 30, 2026. Filed with Secretary of State September 30, 2026.'",
+    "neural_data_definition": {
+      "quote": "(e) “Neural data” means information that is generated by measuring the activity of an employee’s central or peripheral nervous system, and that is not inferred from nonneural information.",
+      "cite": "Cal. Lab. Code § 1580(e)"
+    },
+    "prohibition": {
+      "quote": "(a) An employer shall not use a workplace surveillance tool that uses artificial intelligence on employees for either of the following: (1) Recognizing, or making inferences or predictions about, an individual’s emotional state. (2) Collecting neural data.",
+      "cite": "Cal. Lab. Code § 1581(a)"
+    },
+    "exceptions": [
+      {
+        "quote": "(b) This section does not prohibit an employer from using a workplace surveillance tool to ensure safety, or otherwise if it does not meet the specifications in subdivision (a).",
+        "cite": "Cal. Lab. Code § 1581(b)",
+        "note": "The leading '(b)' was inferred from position: the fetch tool returned the sentence without its letter."
+      },
+      {
+        "quote": "(a) This part does not prohibit the use of a workplace surveillance tool by an employer relating to any of the following: (1) The development of aircraft for use in the national airspace. (2) The development of products or services for national security, military, space, or defense purposes. (b) The exemption in this section applies only to the operations covered by a federal statute, federal regulation, or binding federal contract where the use of a workplace surveillance tool is reasonably necessary to comply with the federal statute, the federal regulation, or the binding federal contract.",
+        "cite": "Cal. Lab. Code § 1583"
+      }
+    ],
+    "effective_date": {
+      "value": "2027-01-01",
+      "basis": "The chaptered text has no operative-date or urgency clause. It has SECTION 1 (adds Part 5.8, commencing with § 1580) and SEC. 2 (statewide-concern finding). A regular-session statute without an urgency clause takes effect January 1 of the following year (Cal. Const. art. IV, § 8(c)), so January 1, 2027. That rule is from general knowledge, not fetched."
+    },
+    "notes": "Not verified. LegiScan and CalMatters block direct downloads (HTTP 403), and leginfo blocks bots. The quotes were rebuilt from several short consecutive excerpts of LegiScan's chaptered HTML (California-2025-AB1883-Chaptered.html), returned through a summarizing fetch tool capped at 125 characters per quote. The full chaptered text was never seen in one piece. The joins are believed exact but should be checked by hand on leginfo before publishing. The § 1580 definitions of 'employer', 'employee' and 'workplace surveillance tool', and the § 1582 enforcement text, were not re-quoted."
+  }
+}

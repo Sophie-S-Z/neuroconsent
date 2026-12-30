@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/Sophie-S-Z/neuroconsent/main/schema/neural-consent.schema.json
+neuroconsent: 1
+dataset:
+  name: Resting-state EEG from consumer headbands
+  url: https://example.org/datasets/resting-eeg
+  contact: privacy@example.org
+signals: [eeg]
+participants:
+  count: 412
+  residence: [CA, CO, CT, other]
+  collected: { start: 2025-09-01, end: 2026-11-30 }
+identifiability: pseudonymized
+consent:
+  type: opt-in
+  form: https://example.org/datasets/resting-eeg/consent.pdf
+  covers: [collection, research, redistribution]
+  withdrawal: privacy@example.org
+sharing:
+  license: CC-BY-NC-4.0
+  sale: false
