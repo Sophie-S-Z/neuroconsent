@@ -117,6 +117,7 @@ npm install
 npm run dev        # the app at http://localhost:5173
 npm run check      # Biome lint and format, TypeScript, Vitest
 npm run build      # the static site in site/
+npm run smoke      # every tab in Chromium: console errors, overflow at 390 px, axe (after build)
 npm run build:cli  # the action bundle in dist/cli.cjs (commit it)
 npm run schema     # schema/neural-consent.schema.json (commit it)
 ```
