@@ -2,7 +2,7 @@ import { useDeferredValue, useMemo, useState } from "react";
 import { lawById } from "../laws.ts";
 import { EXAMPLE, type Level, validate } from "../manifest.ts";
 
-const WORKFLOW = `name: NeuroConsent
+export const WORKFLOW = `name: NeuroConsent
 on: [push, pull_request]
 jobs:
   check:
