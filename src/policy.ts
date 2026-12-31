@@ -131,7 +131,7 @@ export interface Evidence {
   match: [number, number];
 }
 
-export interface CheckResult {
+interface CheckResult {
   check: Check;
   status: CheckStatus;
   evidence: Evidence[];

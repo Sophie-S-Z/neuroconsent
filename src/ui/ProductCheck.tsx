@@ -53,7 +53,7 @@ const SALE_SHARES: { id: SaleShare; label: string }[] = [
   { id: "50-plus", label: "50% or more" },
 ];
 
-export const STATUS_LABEL: Record<Status, string> = {
+const STATUS_LABEL: Record<Status, string> = {
   applies: "Applies",
   future: "Not in force yet",
   check: "Check with counsel",

@@ -100,7 +100,7 @@ export interface Issue {
 const CENTRAL = new Set(["eeg", "meg", "ecog", "intracortical", "other-central"]);
 
 /** Checks a parsed manifest against the laws in force on `asOf`. */
-export function checkLaws(m: Manifest, asOf: string): Issue[] {
+function checkLaws(m: Manifest, asOf: string): Issue[] {
   const issues: Issue[] = [];
   const add = (level: Level, path: string, message: string, law?: LawId) =>
     issues.push({ level, path, message, law });
