@@ -110,7 +110,8 @@ export function DatasetCheck({ asOf }: { asOf: string }) {
             Add this workflow to <code>.github/workflows/neuroconsent.yml</code>. It fails the build
             on errors and marks each problem on its line.
           </p>
-          <pre>
+          {/* biome-ignore lint/a11y/noNoninteractiveTabindex: keyboard users must be able to scroll it (axe scrollable-region-focusable) */}
+          <pre tabIndex={0}>
             <code>{WORKFLOW}</code>
           </pre>
           <button type="button" className="button" onClick={copyWorkflow}>
