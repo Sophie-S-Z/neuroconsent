@@ -1,4 +1,5 @@
-import { LAWS, type Law, type StateCode } from "./laws.ts";
+import { z } from "zod";
+import { LAWS, type Law, STATES, type StateCode } from "./laws.ts";
 
 export type Signal = "central" | "peripheral" | "inferred";
 export type Org =
@@ -37,6 +38,41 @@ export const EMPTY: Answers = {
   genetic: false,
   employeeMonitoring: false,
 };
+
+const AnswersSchema: z.ZodType<Answers> = z.object({
+  residents: z.partialRecord(
+    z.enum(STATES.map((s) => s.code) as [StateCode, ...StateCode[]]),
+    z.number().int().nonnegative(),
+  ),
+  signals: z.array(z.enum(["central", "peripheral", "inferred"])),
+  org: z.enum([
+    "company",
+    "nonprofit",
+    "public-university",
+    "private-university",
+    "hipaa",
+    "government",
+  ]),
+  research: z.boolean(),
+  deidentified: z.boolean(),
+  identifies: z.boolean(),
+  infers: z.boolean(),
+  sells: z.boolean(),
+  saleShare: z.enum(["none", "under-20", "20-to-50", "50-plus"]),
+  revenue: z.number().nonnegative(),
+  genetic: z.boolean(),
+  employeeMonitoring: z.boolean(),
+});
+
+/** Saved answers, or EMPTY when they are missing or do not fit the current shape. */
+export function parseAnswers(raw: string | null): Answers {
+  try {
+    const parsed = AnswersSchema.safeParse({ ...EMPTY, ...JSON.parse(raw ?? "{}") });
+    return parsed.success ? parsed.data : EMPTY;
+  } catch {
+    return EMPTY;
+  }
+}
 
 export type Status = "applies" | "check" | "no" | "future";
 

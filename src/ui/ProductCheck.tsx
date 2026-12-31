@@ -10,13 +10,14 @@ import {
   formatUsd,
   ORDER,
   type Org,
+  parseAnswers,
   type SaleShare,
   type Signal,
   type Status,
 } from "../product.ts";
 import { Quote } from "./Quote.tsx";
 
-const STORE = "neuroconsent.answers.v1";
+export const STORE = "neuroconsent.answers.v1";
 
 const SIGNALS: { id: Signal; label: string; hint: string }[] = [
   { id: "central", label: "Brain signals", hint: "EEG, MEG, ECoG, implanted electrodes" },
@@ -59,13 +60,7 @@ export const STATUS_LABEL: Record<Status, string> = {
   no: "Does not apply",
 };
 
-function load(): Answers {
-  try {
-    return { ...EMPTY, ...JSON.parse(localStorage.getItem(STORE) ?? "{}") };
-  } catch {
-    return EMPTY;
-  }
-}
+const load = () => parseAnswers(localStorage.getItem(STORE));
 
 function toMarkdown(findings: Finding[], a: Answers, asOf: string): string {
   const residents = STATES.filter((s) => a.residents[s.code])

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { type Answers, assess, caRevenueThreshold, EMPTY } from "../src/product.ts";
+import { type Answers, assess, caRevenueThreshold, EMPTY, parseAnswers } from "../src/product.ts";
 
 const status = (a: Partial<Answers>, asOf = "2026-12-30") =>
   Object.fromEntries(assess({ ...EMPTY, ...a }, asOf).map((f) => [f.law.id, f.status]));
@@ -89,5 +89,25 @@ describe("HIPAA covered entities", () => {
   it("keeps the current statuses until counsel reviews them", () => {
     const s = Object.fromEntries(findings.map((f) => [f.law.id, f.status]));
     expect(s).toMatchObject({ CO: "check", CA: "check", CT: "no", DE: "applies", VT: "no" });
+  });
+});
+
+describe("parseAnswers", () => {
+  it("falls back to empty answers on corrupt or wrong data", () => {
+    for (const raw of [
+      null,
+      "",
+      "{",
+      "[]",
+      '{"residents":null}',
+      '{"signals":"eeg"}',
+      '{"org":"x"}',
+    ])
+      expect(parseAnswers(raw)).toEqual(EMPTY);
+  });
+
+  it("keeps valid answers and fills in fields added later", () => {
+    const a = parseAnswers('{"residents":{"CT":40},"revenueOver25m":true}');
+    expect(a).toEqual({ ...EMPTY, residents: { CT: 40 } });
   });
 });
