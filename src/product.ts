@@ -46,8 +46,11 @@ export interface Finding {
   reasons: string[];
 }
 
+/** Data-level HIPAA exemption (CO, CA, DE). The research notes mark which states use which. */
 const PHI =
   "Protected health information that a HIPAA covered entity holds is exempt. Neural data you hold outside HIPAA is not.";
+/** Entity-level HIPAA exemption (CT, VT). */
+const hipaaEntity = (state: string) => `${state} exempts HIPAA covered entities as a whole.`;
 
 /**
  * Cal. Civ. Code § 1798.140(d)(1)(A) revenue threshold, as the CPPA adjusts it under
@@ -162,7 +165,8 @@ function judge(
       break;
     }
     case "CT": {
-      if (["nonprofit", "public-university", "private-university", "hipaa"].includes(a.org))
+      if (a.org === "hipaa") return no(hipaaEntity("Connecticut"));
+      if (["nonprofit", "public-university", "private-university"].includes(a.org))
         return no("Your type of organization is exempt from the Connecticut Data Privacy Act.");
       if (a.org === "government")
         return check(
@@ -196,7 +200,9 @@ function judge(
       if (a.org === "government")
         return no("Vermont exempts federal, state, tribal and local governments.");
       if (a.org === "hipaa")
-        return no("Vermont exempts HIPAA covered entities that are not hybrid entities.");
+        return no(
+          `${hipaaEntity("Vermont")} A hybrid entity is exempt only for its health care components.`,
+        );
       if (a.deidentified) return no("De-identified data is not personal data in Vermont.");
       if (a.research) return no("Data from human subjects research is exempt.");
       if (n < 3_000)

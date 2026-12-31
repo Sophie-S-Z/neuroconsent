@@ -68,3 +68,26 @@ describe("assess", () => {
     expect(status({ employeeMonitoring: true }, "2027-01-01")["CA-EMP"]).toBe("applies");
   });
 });
+
+describe("HIPAA covered entities", () => {
+  const residents = { CO: 200_000, CA: 200_000, CT: 200_000, DE: 200_000, VT: 200_000 };
+  const findings = assess(
+    { ...EMPTY, residents, org: "hipaa", identifies: true, revenue: 30_000_000 },
+    "2028-06-01",
+  );
+  const reasons = (id: string) => findings.find((f) => f.law.id === id)?.reasons ?? [];
+
+  it("uses one sentence for each kind of exemption", () => {
+    const phi = reasons("CO")[0];
+    expect(phi).toMatch(/^Protected health information/);
+    expect(reasons("CA")[0]).toBe(phi);
+    expect(reasons("DE")).toContain(phi);
+    expect(reasons("CT")[0]).toBe("Connecticut exempts HIPAA covered entities as a whole.");
+    expect(reasons("VT")[0]).toMatch(/^Vermont exempts HIPAA covered entities as a whole\./);
+  });
+
+  it("keeps the current statuses until counsel reviews them", () => {
+    const s = Object.fromEntries(findings.map((f) => [f.law.id, f.status]));
+    expect(s).toMatchObject({ CO: "check", CA: "check", CT: "no", DE: "applies", VT: "no" });
+  });
+});
