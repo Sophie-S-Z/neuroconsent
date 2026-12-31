@@ -3,9 +3,11 @@ import { CHECKED, STATES, type StateCode } from "../laws.ts";
 import {
   type Answers,
   assess,
+  caRevenueThreshold,
   EMPTY,
   type Finding,
   formatDate,
+  formatUsd,
   ORDER,
   type Org,
   type SaleShare,
@@ -41,7 +43,6 @@ const FLAGS: { id: Flag; label: string }[] = [
   { id: "research", label: "All neural data comes from IRB-approved research" },
   { id: "genetic", label: "We offer genetic tests or handle genetic data" },
   { id: "employeeMonitoring", label: "We use AI tools to monitor employees in California" },
-  { id: "revenueOver25m", label: "Our annual revenue is over $25 million" },
 ];
 
 const SALE_SHARES: { id: SaleShare; label: string }[] = [
@@ -80,7 +81,7 @@ function toMarkdown(findings: Finding[], a: Answers, asOf: string): string {
   return [
     `# NeuroConsent report for ${formatDate(asOf)}`,
     `Not legal advice. Statute text checked ${formatDate(CHECKED)}.`,
-    `**Residents per year:** ${residents || "none entered"}\n\n**Signals:** ${a.signals.join(", ") || "none"}. **Organization:** ${ORGS.find((o) => o.id === a.org)?.label}.\n\n${facts.join("\n")}`,
+    `**Residents per year:** ${residents || "none entered"}\n\n**Signals:** ${a.signals.join(", ") || "none"}. **Organization:** ${ORGS.find((o) => o.id === a.org)?.label}. **Revenue last year:** ${formatUsd(a.revenue)}.\n\n${facts.join("\n")}`,
     ...sections,
   ].join("\n\n");
 }
@@ -184,6 +185,22 @@ export function ProductCheck({ asOf }: { asOf: string }) {
               ))}
             </select>
           </label>
+          <label className="field">
+            Annual gross revenue last year (USD)
+            <input
+              className="count"
+              type="number"
+              min={0}
+              step={1_000_000}
+              inputMode="numeric"
+              value={a.revenue || ""}
+              aria-describedby="revenue-hint"
+              onChange={(e) => set("revenue", Math.max(0, Math.round(Number(e.target.value)) || 0))}
+            />
+          </label>
+          <p className="hint" id="revenue-hint">
+            The California threshold on this date is {formatUsd(caRevenueThreshold(asOf))}.
+          </p>
           <label className="field">
             Revenue from selling personal data
             <select

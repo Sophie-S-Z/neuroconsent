@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { type Answers, assess, EMPTY } from "../src/product.ts";
+import { type Answers, assess, caRevenueThreshold, EMPTY } from "../src/product.ts";
 
 const status = (a: Partial<Answers>, asOf = "2026-12-30") =>
   Object.fromEntries(assess({ ...EMPTY, ...a }, asOf).map((f) => [f.law.id, f.status]));
@@ -43,10 +43,19 @@ describe("assess", () => {
 
   it("California needs a covered business", () => {
     expect(status({ residents: { CA: 500 } }).CA).toBe("no");
-    expect(status({ residents: { CA: 500 }, revenueOver25m: true }).CA).toBe("applies");
-    expect(status({ residents: { CA: 500 }, revenueOver25m: true, signals: ["inferred"] }).CA).toBe(
+    expect(status({ residents: { CA: 500 }, revenue: 30_000_000 }).CA).toBe("applies");
+    expect(status({ residents: { CA: 500 }, revenue: 30_000_000, signals: ["inferred"] }).CA).toBe(
       "no",
     );
+  });
+
+  it("California revenue threshold follows the CPPA inflation adjustment", () => {
+    const a = { residents: { CA: 500 }, revenue: 27_000_000 };
+    expect(status(a, "2026-12-31").CA).toBe("applies");
+    expect(status(a, "2027-01-02").CA).toBe("no");
+    expect(caRevenueThreshold("2024-12-31")).toBe(25_000_000);
+    expect(caRevenueThreshold("2026-12-31")).toBe(26_625_000);
+    expect(caRevenueThreshold("2027-01-01")).toBe(28_488_750);
   });
 
   it("Montana reaches only genetic data entities, without a research exemption", () => {

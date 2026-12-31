@@ -17,7 +17,8 @@ export interface Answers {
   infers: boolean;
   sells: boolean;
   saleShare: SaleShare;
-  revenueOver25m: boolean;
+  /** Annual gross revenue in the preceding calendar year, in US dollars. */
+  revenue: number;
   genetic: boolean;
   employeeMonitoring: boolean;
 }
@@ -32,7 +33,7 @@ export const EMPTY: Answers = {
   infers: true,
   sells: false,
   saleShare: "none",
-  revenueOver25m: false,
+  revenue: 0,
   genetic: false,
   employeeMonitoring: false,
 };
@@ -48,11 +49,29 @@ export interface Finding {
 const PHI =
   "Protected health information that a HIPAA covered entity holds is exempt. Neural data you hold outside HIPAA is not.";
 
+/**
+ * Cal. Civ. Code § 1798.140(d)(1)(A) revenue threshold, as the CPPA adjusts it under
+ * § 1798.199.95(d). Source: cppa.ca.gov/regulations/cpi_adjustment.html, checked 2026-12-31.
+ */
+const CA_REVENUE = [
+  { from: "2025-01-01", usd: 26_625_000 },
+  { from: "2027-01-01", usd: 28_488_750 },
+];
+
+export const caRevenueThreshold = (asOf: string): number =>
+  CA_REVENUE.findLast((t) => asOf >= t.from)?.usd ?? 25_000_000;
+
+export const formatUsd = (usd: number) => `$${usd.toLocaleString("en-US")}`;
+
 const neuralSignals = (law: Law, a: Answers): Signal[] =>
   a.signals.filter((s) => s === "central" || (s === "peripheral" && law.covers !== "central only"));
 
 /** One plain sentence per reason. The first reason that settles the status ends the list. */
-function judge(law: Law, a: Answers): { status: Exclude<Status, "future">; reasons: string[] } {
+function judge(
+  law: Law,
+  a: Answers,
+  asOf: string,
+): { status: Exclude<Status, "future">; reasons: string[] } {
   const n = law.id === "CA-EMP" ? 1 : (a.residents[law.state] ?? 0);
   const has = neuralSignals(law, a);
   const no = (reason: string) => ({ status: "no" as const, reasons: [reason] });
@@ -112,9 +131,10 @@ function judge(law: Law, a: Answers): { status: Exclude<Status, "future">; reaso
         return no(
           "Information from Common Rule or FDA research is exempt while you do not sell it.",
         );
-      if (!a.revenueOver25m && !(sellsData && n >= 100_000) && a.saleShare !== "50-plus")
+      const minRevenue = caRevenueThreshold(asOf);
+      if (!(a.revenue > minRevenue) && !(sellsData && n >= 100_000) && a.saleShare !== "50-plus")
         return no(
-          "You are under every threshold: $25 million in revenue, 100,000 consumers whose data you buy, sell or share, or half your revenue from selling data.",
+          `You are under every threshold: ${formatUsd(minRevenue)} in revenue last year, 100,000 consumers whose data you buy, sell or share, or half your revenue from selling data.`,
         );
       if (!a.infers)
         return check(
@@ -194,7 +214,7 @@ function judge(law: Law, a: Answers): { status: Exclude<Status, "future">; reaso
 
 export function assess(a: Answers, asOf: string): Finding[] {
   return LAWS.map((law) => {
-    const { status, reasons } = judge(law, a);
+    const { status, reasons } = judge(law, a, asOf);
     if (asOf < law.effective && status !== "no")
       return {
         law,

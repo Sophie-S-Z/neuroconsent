@@ -434,7 +434,8 @@ textarea {
   gap: 6px;
 }
 
-.field select {
+.field select,
+.field .count {
   font-weight: 400;
 }
 
