@@ -37,6 +37,8 @@ export interface Law {
 
 const CO_URL = "https://leg.colorado.gov/sites/default/files/2024a_1058_signed.pdf";
 const CO_1_URL = "https://leg.colorado.gov/sites/default/files/2021a_190_signed.pdf";
+const CO_SB25_URL =
+  "https://content.leg.colorado.gov/sites/default/files/documents/2025A/bills/sl/2025a_sl_240.pdf";
 const CA_URL = "https://cppa.ca.gov/regulations/pdf/ccpa_statute.pdf";
 const CA_EMP_URL =
   "https://legiscan.com/CA/text/AB1883/id/3461142/California-2025-AB1883-Chaptered.html";
@@ -70,10 +72,10 @@ export const LAWS: Law[] = [
       url: CO_URL,
     },
     rule: {
-      section: "C.R.S. § 6-1-1308(7)",
+      section: "C.R.S. § 6-1-1308(7), as amended by SB25-276 § 20",
       quote:
-        "(7) Duty regarding sensitive data. A CONTROLLER SHALL NOT PROCESS A CONSUMER'S SENSITIVE DATA WITHOUT FIRST OBTAINING THE CONSUMER'S CONSENT OR, IN THE CASE OF THE PROCESSING OF PERSONAL DATA CONCERNING A KNOWN CHILD, WITHOUT FIRST OBTAINING CONSENT FROM THE CHILD'S PARENT OR LAWFUL GUARDIAN.",
-      url: CO_1_URL,
+        "(7) Duty regarding sensitive data. A controller shall not process OR SELL a consumer's sensitive data without first obtaining the consumer's consent or, in the case of the processing of personal data concerning a known child, without first obtaining consent from the child's parent or lawful guardian.",
+      url: CO_SB25_URL,
     },
     consentDefinition: {
       section: "C.R.S. § 6-1-1303(5)",
@@ -91,7 +93,7 @@ export const LAWS: Law[] = [
       },
     ],
     verified: true,
-    note: "Colorado prints new statutory text in capitals. SB25-276 (2025) extended the consent duty to the sale of sensitive data.",
+    note: "Colorado prints new statutory text in capitals. The rule is quoted from SB25-276 (2025), which added the words OR SELL.",
   },
   {
     id: "CA",

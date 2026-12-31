@@ -17,6 +17,11 @@ describe("laws", () => {
     expect(new Set(LAWS.map((l) => l.id)).size).toBe(LAWS.length);
   });
 
+  it("Colorado quotes the consent rule as SB25-276 amended it", () => {
+    const co = LAWS.find((l) => l.id === "CO");
+    expect(co?.rule.quote).toContain("shall not process OR SELL");
+  });
+
   for (const law of LAWS)
     for (const cite of [law.definition, law.rule, law.consentDefinition].filter(
       (c) => c !== undefined,
