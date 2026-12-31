@@ -63,3 +63,36 @@ describe("policy review wording", () => {
     expect(byId("We will sell your data without asking.").sale?.status).toBe("review");
   });
 });
+
+describe("policy review false matches", () => {
+  it("does not read the name Meg as MEG", () => {
+    expect(byId("Meg from support will help you.").names?.status).toBe("missing");
+    expect(byId("We record MEG signals in the lab.").names?.status).toBe("met");
+    expect(byId("We use magnetoencephalography.").names?.status).toBe("met");
+  });
+
+  it("needs a disclosure for the insurer check", () => {
+    expect(byId("We are not an insurance company.").insurers?.status).toBe("missing");
+    expect(
+      byId("We never disclose your neural data to insurers or employers without your consent.")
+        .insurers?.status,
+    ).toBe("met");
+  });
+
+  it("needs a request or your data for the delete check", () => {
+    expect(byId("We delete server logs after 30 days.").delete?.status).toBe("missing");
+    expect(byId("You can ask us to delete your data at any time.").delete?.status).toBe("met");
+    expect(byId("We will erase your personal data on request.").delete?.status).toBe("met");
+  });
+
+  it("flags sharing with third parties without consent", () => {
+    expect(
+      byId("We share data with third parties without your consent when the law requires it.")[
+        "third-parties"
+      ]?.status,
+    ).toBe("review");
+    expect(
+      byId("We never share data with third parties without your consent.")["third-parties"]?.status,
+    ).toBe("met");
+  });
+});
