@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { type Answers, assess, EMPTY } from "../src/product.ts";
+import { type Answers, assess, caRevenueThreshold, EMPTY, parseAnswers } from "../src/product.ts";
 
 const status = (a: Partial<Answers>, asOf = "2026-12-30") =>
   Object.fromEntries(assess({ ...EMPTY, ...a }, asOf).map((f) => [f.law.id, f.status]));
@@ -43,10 +43,19 @@ describe("assess", () => {
 
   it("California needs a covered business", () => {
     expect(status({ residents: { CA: 500 } }).CA).toBe("no");
-    expect(status({ residents: { CA: 500 }, revenueOver25m: true }).CA).toBe("applies");
-    expect(status({ residents: { CA: 500 }, revenueOver25m: true, signals: ["inferred"] }).CA).toBe(
+    expect(status({ residents: { CA: 500 }, revenue: 30_000_000 }).CA).toBe("applies");
+    expect(status({ residents: { CA: 500 }, revenue: 30_000_000, signals: ["inferred"] }).CA).toBe(
       "no",
     );
+  });
+
+  it("California revenue threshold follows the CPPA inflation adjustment", () => {
+    const a = { residents: { CA: 500 }, revenue: 27_000_000 };
+    expect(status(a, "2026-12-31").CA).toBe("applies");
+    expect(status(a, "2027-01-02").CA).toBe("no");
+    expect(caRevenueThreshold("2024-12-31")).toBe(25_000_000);
+    expect(caRevenueThreshold("2026-12-31")).toBe(26_625_000);
+    expect(caRevenueThreshold("2027-01-01")).toBe(28_488_750);
   });
 
   it("Montana reaches only genetic data entities, without a research exemption", () => {
@@ -57,5 +66,48 @@ describe("assess", () => {
   it("California employer ban starts in 2027", () => {
     expect(status({ employeeMonitoring: true })["CA-EMP"]).toBe("future");
     expect(status({ employeeMonitoring: true }, "2027-01-01")["CA-EMP"]).toBe("applies");
+  });
+});
+
+describe("HIPAA covered entities", () => {
+  const residents = { CO: 200_000, CA: 200_000, CT: 200_000, DE: 200_000, VT: 200_000 };
+  const findings = assess(
+    { ...EMPTY, residents, org: "hipaa", identifies: true, revenue: 30_000_000 },
+    "2028-06-01",
+  );
+  const reasons = (id: string) => findings.find((f) => f.law.id === id)?.reasons ?? [];
+
+  it("uses one sentence for each kind of exemption", () => {
+    const phi = reasons("CO")[0];
+    expect(phi).toMatch(/^Protected health information/);
+    expect(reasons("CA")[0]).toBe(phi);
+    expect(reasons("DE")).toContain(phi);
+    expect(reasons("CT")[0]).toBe("Connecticut exempts HIPAA covered entities as a whole.");
+    expect(reasons("VT")[0]).toMatch(/^Vermont exempts HIPAA covered entities as a whole\./);
+  });
+
+  it("keeps the current statuses until counsel reviews them", () => {
+    const s = Object.fromEntries(findings.map((f) => [f.law.id, f.status]));
+    expect(s).toMatchObject({ CO: "check", CA: "check", CT: "no", DE: "applies", VT: "no" });
+  });
+});
+
+describe("parseAnswers", () => {
+  it("falls back to empty answers on corrupt or wrong data", () => {
+    for (const raw of [
+      null,
+      "",
+      "{",
+      "[]",
+      '{"residents":null}',
+      '{"signals":"eeg"}',
+      '{"org":"x"}',
+    ])
+      expect(parseAnswers(raw)).toEqual(EMPTY);
+  });
+
+  it("keeps valid answers and fills in fields added later", () => {
+    const a = parseAnswers('{"residents":{"CT":40},"revenueOver25m":true}');
+    expect(a).toEqual({ ...EMPTY, residents: { CT: 40 } });
   });
 });

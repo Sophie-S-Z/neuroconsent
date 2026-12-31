@@ -117,6 +117,7 @@ npm install
 npm run dev        # the app at http://localhost:5173
 npm run check      # Biome lint and format, TypeScript, Vitest
 npm run build      # the static site in site/
+npm run smoke      # every tab in Chromium: console errors, overflow at 390 px, axe (after build)
 npm run build:cli  # the action bundle in dist/cli.cjs (commit it)
 npm run schema     # schema/neural-consent.schema.json (commit it)
 ```
@@ -124,6 +125,14 @@ npm run schema     # schema/neural-consent.schema.json (commit it)
 CI fails when the committed bundle or schema is out of date.
 
 To update a law, edit `src/laws.ts` and the notes in `research/`, change `CHECKED`, and run the tests.
+
+## Open questions for counsel
+
+A privacy lawyer has not reviewed these rules yet. These need an answer first:
+
+- HIPAA covered entities. Colorado, California and Delaware exempt protected health information only. The tool says "Check with counsel" in Colorado and California but "Applies" in Delaware for the same facts. Connecticut and Vermont exempt covered entities as a whole, and the tool says "Does not apply". Montana exempts PHI only with separate consent, and the tool does not ask about it.
+- The California research exemption "while you do not sell it". Which subsection says this, and does sharing also end it?
+- Connecticut exemptions for nonprofits and universities after PA 25-113 and PA 26-64.
 
 ## License
 

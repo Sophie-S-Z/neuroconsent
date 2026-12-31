@@ -3,18 +3,21 @@ import { CHECKED, STATES, type StateCode } from "../laws.ts";
 import {
   type Answers,
   assess,
+  caRevenueThreshold,
   EMPTY,
   type Finding,
   formatDate,
+  formatUsd,
   ORDER,
   type Org,
+  parseAnswers,
   type SaleShare,
   type Signal,
   type Status,
 } from "../product.ts";
 import { Quote } from "./Quote.tsx";
 
-const STORE = "neuroconsent.answers.v1";
+export const STORE = "neuroconsent.answers.v1";
 
 const SIGNALS: { id: Signal; label: string; hint: string }[] = [
   { id: "central", label: "Brain signals", hint: "EEG, MEG, ECoG, implanted electrodes" },
@@ -41,7 +44,6 @@ const FLAGS: { id: Flag; label: string }[] = [
   { id: "research", label: "All neural data comes from IRB-approved research" },
   { id: "genetic", label: "We offer genetic tests or handle genetic data" },
   { id: "employeeMonitoring", label: "We use AI tools to monitor employees in California" },
-  { id: "revenueOver25m", label: "Our annual revenue is over $25 million" },
 ];
 
 const SALE_SHARES: { id: SaleShare; label: string }[] = [
@@ -51,20 +53,14 @@ const SALE_SHARES: { id: SaleShare; label: string }[] = [
   { id: "50-plus", label: "50% or more" },
 ];
 
-export const STATUS_LABEL: Record<Status, string> = {
+const STATUS_LABEL: Record<Status, string> = {
   applies: "Applies",
   future: "Not in force yet",
   check: "Check with counsel",
   no: "Does not apply",
 };
 
-function load(): Answers {
-  try {
-    return { ...EMPTY, ...JSON.parse(localStorage.getItem(STORE) ?? "{}") };
-  } catch {
-    return EMPTY;
-  }
-}
+const load = () => parseAnswers(localStorage.getItem(STORE));
 
 function toMarkdown(findings: Finding[], a: Answers, asOf: string): string {
   const residents = STATES.filter((s) => a.residents[s.code])
@@ -80,7 +76,7 @@ function toMarkdown(findings: Finding[], a: Answers, asOf: string): string {
   return [
     `# NeuroConsent report for ${formatDate(asOf)}`,
     `Not legal advice. Statute text checked ${formatDate(CHECKED)}.`,
-    `**Residents per year:** ${residents || "none entered"}\n\n**Signals:** ${a.signals.join(", ") || "none"}. **Organization:** ${ORGS.find((o) => o.id === a.org)?.label}.\n\n${facts.join("\n")}`,
+    `**Residents per year:** ${residents || "none entered"}\n\n**Signals:** ${a.signals.join(", ") || "none"}. **Organization:** ${ORGS.find((o) => o.id === a.org)?.label}. **Revenue last year:** ${formatUsd(a.revenue)}.\n\n${facts.join("\n")}`,
     ...sections,
   ].join("\n\n");
 }
@@ -184,6 +180,22 @@ export function ProductCheck({ asOf }: { asOf: string }) {
               ))}
             </select>
           </label>
+          <label className="field">
+            Annual gross revenue last year (USD)
+            <input
+              className="count"
+              type="number"
+              min={0}
+              step={1_000_000}
+              inputMode="numeric"
+              value={a.revenue || ""}
+              aria-describedby="revenue-hint"
+              onChange={(e) => set("revenue", Math.max(0, Math.round(Number(e.target.value)) || 0))}
+            />
+          </label>
+          <p className="hint" id="revenue-hint">
+            The California threshold on this date is {formatUsd(caRevenueThreshold(asOf))}.
+          </p>
           <label className="field">
             Revenue from selling personal data
             <select

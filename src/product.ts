@@ -1,4 +1,5 @@
-import { LAWS, type Law, type StateCode } from "./laws.ts";
+import { z } from "zod";
+import { LAWS, type Law, STATES, type StateCode } from "./laws.ts";
 
 export type Signal = "central" | "peripheral" | "inferred";
 export type Org =
@@ -17,7 +18,8 @@ export interface Answers {
   infers: boolean;
   sells: boolean;
   saleShare: SaleShare;
-  revenueOver25m: boolean;
+  /** Annual gross revenue in the preceding calendar year, in US dollars. */
+  revenue: number;
   genetic: boolean;
   employeeMonitoring: boolean;
 }
@@ -32,10 +34,45 @@ export const EMPTY: Answers = {
   infers: true,
   sells: false,
   saleShare: "none",
-  revenueOver25m: false,
+  revenue: 0,
   genetic: false,
   employeeMonitoring: false,
 };
+
+const AnswersSchema: z.ZodType<Answers> = z.object({
+  residents: z.partialRecord(
+    z.enum(STATES.map((s) => s.code) as [StateCode, ...StateCode[]]),
+    z.number().int().nonnegative(),
+  ),
+  signals: z.array(z.enum(["central", "peripheral", "inferred"])),
+  org: z.enum([
+    "company",
+    "nonprofit",
+    "public-university",
+    "private-university",
+    "hipaa",
+    "government",
+  ]),
+  research: z.boolean(),
+  deidentified: z.boolean(),
+  identifies: z.boolean(),
+  infers: z.boolean(),
+  sells: z.boolean(),
+  saleShare: z.enum(["none", "under-20", "20-to-50", "50-plus"]),
+  revenue: z.number().nonnegative(),
+  genetic: z.boolean(),
+  employeeMonitoring: z.boolean(),
+});
+
+/** Saved answers, or EMPTY when they are missing or do not fit the current shape. */
+export function parseAnswers(raw: string | null): Answers {
+  try {
+    const parsed = AnswersSchema.safeParse({ ...EMPTY, ...JSON.parse(raw ?? "{}") });
+    return parsed.success ? parsed.data : EMPTY;
+  } catch {
+    return EMPTY;
+  }
+}
 
 export type Status = "applies" | "check" | "no" | "future";
 
@@ -45,14 +82,35 @@ export interface Finding {
   reasons: string[];
 }
 
+/** Data-level HIPAA exemption (CO, CA, DE). The research notes mark which states use which. */
 const PHI =
   "Protected health information that a HIPAA covered entity holds is exempt. Neural data you hold outside HIPAA is not.";
+/** Entity-level HIPAA exemption (CT, VT). */
+const hipaaEntity = (state: string) => `${state} exempts HIPAA covered entities as a whole.`;
+
+/**
+ * Cal. Civ. Code § 1798.140(d)(1)(A) revenue threshold, as the CPPA adjusts it under
+ * § 1798.199.95(d). Source: cppa.ca.gov/regulations/cpi_adjustment.html, checked 2026-12-31.
+ */
+const CA_REVENUE = [
+  { from: "2025-01-01", usd: 26_625_000 },
+  { from: "2027-01-01", usd: 28_488_750 },
+];
+
+export const caRevenueThreshold = (asOf: string): number =>
+  CA_REVENUE.findLast((t) => asOf >= t.from)?.usd ?? 25_000_000;
+
+export const formatUsd = (usd: number) => `$${usd.toLocaleString("en-US")}`;
 
 const neuralSignals = (law: Law, a: Answers): Signal[] =>
   a.signals.filter((s) => s === "central" || (s === "peripheral" && law.covers !== "central only"));
 
 /** One plain sentence per reason. The first reason that settles the status ends the list. */
-function judge(law: Law, a: Answers): { status: Exclude<Status, "future">; reasons: string[] } {
+function judge(
+  law: Law,
+  a: Answers,
+  asOf: string,
+): { status: Exclude<Status, "future">; reasons: string[] } {
   const n = law.id === "CA-EMP" ? 1 : (a.residents[law.state] ?? 0);
   const has = neuralSignals(law, a);
   const no = (reason: string) => ({ status: "no" as const, reasons: [reason] });
@@ -112,9 +170,10 @@ function judge(law: Law, a: Answers): { status: Exclude<Status, "future">; reaso
         return no(
           "Information from Common Rule or FDA research is exempt while you do not sell it.",
         );
-      if (!a.revenueOver25m && !(sellsData && n >= 100_000) && a.saleShare !== "50-plus")
+      const minRevenue = caRevenueThreshold(asOf);
+      if (!(a.revenue > minRevenue) && !(sellsData && n >= 100_000) && a.saleShare !== "50-plus")
         return no(
-          "You are under every threshold: $25 million in revenue, 100,000 consumers whose data you buy, sell or share, or half your revenue from selling data.",
+          `You are under every threshold: ${formatUsd(minRevenue)} in revenue last year, 100,000 consumers whose data you buy, sell or share, or half your revenue from selling data.`,
         );
       if (!a.infers)
         return check(
@@ -142,7 +201,8 @@ function judge(law: Law, a: Answers): { status: Exclude<Status, "future">; reaso
       break;
     }
     case "CT": {
-      if (["nonprofit", "public-university", "private-university", "hipaa"].includes(a.org))
+      if (a.org === "hipaa") return no(hipaaEntity("Connecticut"));
+      if (["nonprofit", "public-university", "private-university"].includes(a.org))
         return no("Your type of organization is exempt from the Connecticut Data Privacy Act.");
       if (a.org === "government")
         return check(
@@ -176,7 +236,9 @@ function judge(law: Law, a: Answers): { status: Exclude<Status, "future">; reaso
       if (a.org === "government")
         return no("Vermont exempts federal, state, tribal and local governments.");
       if (a.org === "hipaa")
-        return no("Vermont exempts HIPAA covered entities that are not hybrid entities.");
+        return no(
+          `${hipaaEntity("Vermont")} A hybrid entity is exempt only for its health care components.`,
+        );
       if (a.deidentified) return no("De-identified data is not personal data in Vermont.");
       if (a.research) return no("Data from human subjects research is exempt.");
       if (n < 3_000)
@@ -194,7 +256,7 @@ function judge(law: Law, a: Answers): { status: Exclude<Status, "future">; reaso
 
 export function assess(a: Answers, asOf: string): Finding[] {
   return LAWS.map((law) => {
-    const { status, reasons } = judge(law, a);
+    const { status, reasons } = judge(law, a, asOf);
     if (asOf < law.effective && status !== "no")
       return {
         law,

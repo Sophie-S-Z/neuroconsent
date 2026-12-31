@@ -16,6 +16,8 @@ jobs:
       - run: npm ci
       - run: npm run check
       - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm run smoke
       - name: Committed CLI bundle and schema are current
         run: |
           npm run build:cli

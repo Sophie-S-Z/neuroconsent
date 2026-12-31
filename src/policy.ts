@@ -4,7 +4,7 @@ import type { LawId } from "./laws.ts";
 // so a person can judge each one.
 
 const NEURAL =
-  /\b(neural(?!\s+net)|neuro-?data|neurotechnology|brain(wave)?s?|brain[- ]computer|bci|eeg|electroencephalo\w*|meg|emg|electromyo\w*|nervous system|neurofeedback)\b/i;
+  /\b(neural(?!\s+net)|neuro-?data|neurotechnology|brain(wave)?s?|brain[- ]computer|bci|eeg|electroencephalo\w*|magnetoencephalo\w*|meg(?=\s+(data|signals?|recordings?|scans?|sensors?|devices?|headsets?|imaging))|emg|electromyo\w*|nervous system|neurofeedback)\b/i;
 const SENSITIVE = /\bsensitive (personal )?(data|information)\b/i;
 const NEGATION = /\b(not|never|no|don['’]t|won['’]t)\b/i;
 
@@ -81,7 +81,8 @@ export const CHECKS: Check[] = [
     id: "delete",
     title: "Explains how to delete data",
     laws: ["CO", "CA", "MT", "VT"],
-    find: /\b(delete|deletion|erase|erasure)\b/i,
+    // "We delete server logs" is a retention note, not a deletion right.
+    find: /\b(request\w*|ask\w*|right to|you (can|may))\b.{0,60}\b(delet\w*|eras\w*)|\b(delet\w*|eras\w*)\b.{0,40}\b(your|my) (personal |neural )?(data|information)\b/i,
     missing: "No sentence explains how to delete data.",
   },
   {
@@ -96,6 +97,12 @@ export const CHECKS: Check[] = [
     title: "Explains sharing with third parties",
     laws: ["MT"],
     find: /\b(share|disclose|transfer|provide|sell)\w*\b.*\bthird[- ]part(y|ies)\b|\bthird[- ]part(y|ies)\b.*\b(share|disclose|transfer|receive)\w*/i,
+    flag: {
+      pattern:
+        /\b(share|disclose|transfer|provide|sell)\w*\b.*\bthird[- ]part(y|ies)\b.*\bwithout\b/i,
+      why: "The policy may say you share data without consent. Montana needs separate consent for each transfer.",
+      skipNegated: true,
+    },
     missing:
       "No sentence explains sharing with third parties. Montana needs separate consent for each transfer.",
   },
@@ -103,7 +110,7 @@ export const CHECKS: Check[] = [
     id: "insurers",
     title: "Limits disclosure to insurers and employers",
     laws: ["MT"],
-    find: /\b(insur\w*|employers?)\b/i,
+    find: /\b(disclos|shar|sell|sold|transfer|provid|giv)\w*\b.*\b(insur\w*|employers?)\b|\b(insur\w*|employers?)\b.*\b(disclos|shar|sell|sold|transfer|provid|receiv)\w*/i,
     require: /\b(not|never|without|consent)\b/i,
     missing:
       "No sentence covers insurers or employers. Montana bars disclosure to them without consent.",
@@ -124,7 +131,7 @@ export interface Evidence {
   match: [number, number];
 }
 
-export interface CheckResult {
+interface CheckResult {
   check: Check;
   status: CheckStatus;
   evidence: Evidence[];
