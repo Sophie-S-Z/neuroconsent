@@ -32,6 +32,19 @@ describe("cli", () => {
     expect(r.stdout).toMatch(/^Usage: neuroconsent/);
   });
 
+  it("rejects unknown options", () => {
+    const r = run(["--version"]);
+    expect(r.status).toBe(2);
+    expect(r.stderr).toContain("Unknown option: --version");
+    expect(r.stderr).toContain("Usage: neuroconsent");
+  });
+
+  it("says when a path is not a file", () => {
+    const r = run([dir]);
+    expect(r.status).toBe(1);
+    expect(r.stdout).toContain(`${dir}: not a file`);
+  });
+
   it("fails on a missing file", () => {
     const r = run(["nope.yaml"]);
     expect(r.status).toBe(1);

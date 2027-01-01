@@ -100,7 +100,7 @@ The action fails on errors, marks each problem on its line in the pull request, 
 npx --yes github:Sophie-S-Z/neuroconsent path/to/neural-consent.yaml
 ```
 
-With no path, it reads `neural-consent.yaml`. It exits with 1 when a file has an error.
+With no path, it reads `neural-consent.yaml`. It exits with 1 when a file has an error or cannot be read, and with 2 on an unknown option.
 
 ## How the checks work
 

@@ -7,13 +7,19 @@ import { today } from "./product.ts";
 const USAGE = `Usage: neuroconsent [file ...]
 
 Checks neural-consent.yaml files against US state neural data laws.
-With no file, it reads neural-consent.yaml. Exits 1 when a file has an error.
+With no file, it reads neural-consent.yaml. Exits 1 when a file has an error or
+cannot be read, and 2 on an unknown option.
 This is not legal advice.`;
 
 const args = process.argv.slice(2);
 if (args.includes("-h") || args.includes("--help")) {
   console.log(USAGE);
   process.exit(0);
+}
+const unknown = args.find((a) => a.startsWith("-"));
+if (unknown) {
+  console.error(`Unknown option: ${unknown}\n\n${USAGE}`);
+  process.exit(2);
 }
 
 const gha = process.env.GITHUB_ACTIONS === "true";
@@ -36,10 +42,12 @@ for (const file of files) {
   try {
     if (!statSync(file).isFile()) throw new Error("not a file");
     source = readFileSync(file, "utf8");
-  } catch {
-    const message = `${file}: no such file`;
+  } catch (e) {
+    const code = (e as NodeJS.ErrnoException).code;
+    const reason = code === "ENOENT" ? "no such file" : (e as Error).message;
+    const message = `${file}: ${reason}`;
     console.log(gha ? `::error title=NeuroConsent::${esc(message)}` : message);
-    summary.push(`### ${file}: no such file`, "");
+    summary.push(`### ${message}`, "");
     failed = true;
     continue;
   }
