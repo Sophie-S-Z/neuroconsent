@@ -364,7 +364,7 @@ export const STATES: { code: StateCode; name: string }[] = [
 export const FEDERAL = {
   name: "MIND Act of 2025 (S. 2925)",
   status:
-    "Introduced September 29, 2025 and sent to the Senate Commerce Committee. No later action. It asks the FTC for a study and sets no duties for companies. It dies when the 119th Congress ends on January 3, 2027.",
+    "Introduced September 29, 2025 and sent to the Senate Commerce Committee. No later action. It asks the FTC for a study and sets no duties for companies. A bill that has not passed when the 119th Congress ends on January 3, 2027 dies.",
   url: "https://www.govinfo.gov/content/pkg/BILLS-119s2925is/xhtml/BILLS-119s2925is.html",
 };
 
