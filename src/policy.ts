@@ -40,7 +40,8 @@ export const CHECKS: Check[] = [
     id: "consent",
     title: "Asks for consent before it collects neural data",
     laws: OPT_IN,
-    find: /\b(consent|opt[- ]in|permission)\b.*\b(before|prior|first|explicit|express|affirmative|ask|request|obtain)\b|\b(before|prior|first|explicit|express|affirmative|ask|request|obtain|without)\b.*\b(consent|opt[- ]in|permission)\b/i,
+    // "Without consent" counts only after a negation: "we never share it without your consent".
+    find: /\b(consent|opt[- ]in|permission)\b.*\b(before|prior|first|explicit|express|affirmative|ask|request|obtain)\b|\b(before|prior|first|explicit|express|affirmative|ask|request|obtain)\b.*\b(consent|opt[- ]in|permission)\b|\b(not|never|no|don['’]t|won['’]t)\b.*\bwithout\b.*\b(consent|opt[- ]in|permission)\b/i,
     scoped: true,
     flag: {
       pattern:
@@ -61,7 +62,7 @@ export const CHECKS: Check[] = [
     id: "sale",
     title: "Says whether it sells neural data",
     laws: ["CO", "CA", "MT", "CT", "DE", "VT"],
-    find: /\b(do not|don['’]t|never|will not|won['’]t|does not|doesn['’]t)\s+(sell|rent)\b|\b(have|has) (not|never) (sold|rented)\b/i,
+    find: /\b(do not|don['’]t|never|will not|won['’]t|does not|doesn['’]t)\s+(\w+\s+(or|and)\s+)?(sell|rent)\b|\b(have|has) (not|never) (sold|rented)\b/i,
     flag: {
       pattern: /\b(we|may|will|can)\s+(sell|rent)\b/i,
       why: "The policy may say you sell data. A sale of neural data needs consent in the opt-in states.",
