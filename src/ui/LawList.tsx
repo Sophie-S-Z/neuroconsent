@@ -8,7 +8,7 @@ export function LawList({ asOf }: { asOf: string }) {
     <div className="laws-page">
       <p className="lede">
         {LAWS.length} enacted laws in {new Set(LAWS.map((l) => l.state)).size} states name neural
-        data. Each entry quotes the statute and links to the official text. The text was checked on{" "}
+        data. Each entry quotes the statute and links to its source. The text was checked on{" "}
         {formatDate(CHECKED)}.
       </p>
 

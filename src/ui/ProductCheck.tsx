@@ -8,6 +8,7 @@ import {
   type Finding,
   formatDate,
   formatUsd,
+  headline,
   ORDER,
   type Org,
   parseAnswers,
@@ -90,7 +91,6 @@ export function ProductCheck({ asOf }: { asOf: string }) {
     () => assess(a, asOf).sort((x, y) => ORDER[x.status] - ORDER[y.status]),
     [a, asOf],
   );
-  const counts = findings.filter((f) => f.status === "applies").length;
   const set = <K extends keyof Answers>(key: K, value: Answers[K]) =>
     setA((prev) => ({ ...prev, [key]: value }));
   const setResidents = (code: StateCode, n: number | undefined) =>
@@ -233,9 +233,7 @@ export function ProductCheck({ asOf }: { asOf: string }) {
       <section className="results" aria-labelledby="results-title">
         <div className="results-head">
           <h2 id="results-title" aria-live="polite">
-            {counts === 0
-              ? "No neural data law applies yet"
-              : `${counts} ${counts === 1 ? "law applies" : "laws apply"}`}
+            {headline(findings)}
           </h2>
           <button type="button" className="button" onClick={copy}>
             {copied || "Copy report"}

@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { type Answers, assess, caRevenueThreshold, EMPTY, parseAnswers } from "../src/product.ts";
+import {
+  type Answers,
+  assess,
+  caRevenueThreshold,
+  EMPTY,
+  headline,
+  parseAnswers,
+} from "../src/product.ts";
 
 const status = (a: Partial<Answers>, asOf = "2026-12-30") =>
   Object.fromEntries(assess({ ...EMPTY, ...a }, asOf).map((f) => [f.law.id, f.status]));
@@ -66,6 +73,22 @@ describe("assess", () => {
   it("California employer ban starts in 2027", () => {
     expect(status({ employeeMonitoring: true })["CA-EMP"]).toBe("future");
     expect(status({ employeeMonitoring: true }, "2027-01-01")["CA-EMP"]).toBe("applies");
+  });
+});
+
+describe("headline", () => {
+  const head = (a: Partial<Answers>, asOf = "2026-12-30") =>
+    headline(assess({ ...EMPTY, ...a }, asOf));
+
+  it("counts every status that is not a plain no", () => {
+    expect(head({})).toBe("No neural data law applies");
+    expect(head({ residents: { CT: 10 } })).toBe("1 law applies");
+    expect(head({ residents: { CO: 200_000, CT: 10, DE: 20_000 } })).toBe(
+      "1 law applies, 1 to check with counsel, 1 not in force yet",
+    );
+    expect(head({ residents: { CO: 200_000 } })).toBe(
+      "No neural data law applies, 1 to check with counsel",
+    );
   });
 });
 

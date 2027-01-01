@@ -1,6 +1,6 @@
 # NeuroConsent
 
-NeuroConsent checks a neurotech product, a privacy policy or a research dataset against the US state laws that regulate neural data. Every result quotes the statute text and links to the official source.
+NeuroConsent checks a neurotech product, a privacy policy or a research dataset against the US state laws that regulate neural data. Every result quotes the statute text and links to its source.
 
 **Open the app: https://sophie-s-z.github.io/neuroconsent/**
 
@@ -15,7 +15,7 @@ NeuroConsent checks a neurotech product, a privacy policy or a research dataset 
 | Validate a dataset | Dataset maintainers | A `neural-consent.yaml` file that records what participants agreed to, a validator, and a GitHub Action that runs it on every push. |
 | Read the laws | Anyone | The definition and the main rule of each law, quoted, with the effective date and enforcer. |
 
-A timeline at the top sets the date for every tool. Move it forward to see what changes when the Delaware law starts in 2027 and the Vermont law starts in 2028.
+A timeline at the top sets the date for the product check, the dataset validator and the law list. The policy review does not depend on the date. Move it forward to see what changes when the Delaware law starts in 2027 and the Vermont law starts in 2028.
 
 The app runs in your browser. Nothing you type or paste leaves the page.
 
@@ -100,7 +100,7 @@ The action fails on errors, marks each problem on its line in the pull request, 
 npx --yes github:Sophie-S-Z/neuroconsent path/to/neural-consent.yaml
 ```
 
-With no path, it reads `neural-consent.yaml`. It exits with 1 when a file has an error.
+With no path, it reads `neural-consent.yaml`. It exits with 1 when a file has an error or cannot be read, and with 2 on an unknown option.
 
 ## How the checks work
 
@@ -136,4 +136,4 @@ A privacy lawyer has not reviewed these rules yet. These need an answer first:
 
 ## License
 
-MIT
+The code is under the [PolyForm Noncommercial License 1.0.0](LICENSE). You may use, change and share it for research, teaching and other noncommercial purposes. Commercial use needs written permission from the author. The IBM Plex fonts keep their SIL Open Font License. Quoted statute text is public law.

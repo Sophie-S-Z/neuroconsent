@@ -34,6 +34,17 @@ describe("policy review", () => {
     expect(e ? e.text.slice(...e.match) : "").toBe("may sell");
   });
 
+  it("does not count processing without consent as asking for it", () => {
+    expect(byId("We may process your EEG data without your consent.").consent?.status).toBe(
+      "missing",
+    );
+    expect(byId("We never collect EEG data without your consent.").consent?.status).toBe("met");
+  });
+
+  it("finds a sale denial that names another verb first", () => {
+    expect(byId("We don't share or sell your data.").sale?.status).toBe("met");
+  });
+
   it("asks for review when consent is not tied to neural data", () => {
     expect(byId("We obtain your consent before marketing emails.").consent?.status).toBe("review");
   });

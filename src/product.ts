@@ -267,6 +267,21 @@ export function assess(a: Answers, asOf: string): Finding[] {
   });
 }
 
+/** The results heading: what applies, then the statuses that still need a look. */
+export function headline(findings: Finding[]): string {
+  const n = (s: Status) => findings.filter((f) => f.status === s).length;
+  const applies = n("applies");
+  return [
+    applies === 0
+      ? "No neural data law applies"
+      : `${applies} ${applies === 1 ? "law applies" : "laws apply"}`,
+    n("check") && `${n("check")} to check with counsel`,
+    n("future") && `${n("future")} not in force yet`,
+  ]
+    .filter(Boolean)
+    .join(", ");
+}
+
 export const ORDER: Record<Status, number> = { applies: 0, future: 1, check: 2, no: 3 };
 
 /** The local calendar date as YYYY-MM-DD. */

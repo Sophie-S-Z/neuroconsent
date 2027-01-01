@@ -16,6 +16,12 @@ describe("manifest", () => {
     expect(issues[0]).toMatchObject({ level: "error", path: "participants.count", line: 9 });
   });
 
+  it("reports an unresolved alias instead of throwing", () => {
+    const { issues } = validate("a: *x", "2026-12-30");
+    expect(issues).toHaveLength(1);
+    expect(issues[0]).toMatchObject({ level: "error", path: "" });
+  });
+
   it("reports YAML syntax errors", () => {
     expect(validate("a: [", "2026-12-30").issues[0]?.level).toBe("error");
   });
