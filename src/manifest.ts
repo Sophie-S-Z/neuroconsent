@@ -232,7 +232,14 @@ export function validate(text: string, asOf: string): { manifest?: Manifest; iss
       })),
     };
 
-  const parsed = Manifest.safeParse(doc.toJS());
+  let data: unknown;
+  try {
+    data = doc.toJS();
+  } catch (e) {
+    // An unresolved alias or an alias bomb throws here, not in doc.errors.
+    return { issues: [{ level: "error", path: "", message: (e as Error).message, line: 1 }] };
+  }
+  const parsed = Manifest.safeParse(data);
   if (!parsed.success)
     return {
       issues: parsed.error.issues.map((i) => {
