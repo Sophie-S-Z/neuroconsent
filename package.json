@@ -2,7 +2,7 @@
   "name": "neuroconsent",
   "version": "0.1.0",
   "description": "Check a neurotech product, privacy policy or dataset against US state neural data laws, with the statute text quoted.",
-  "license": "MIT",
+  "license": "PolyForm-Noncommercial-1.0.0",
   "type": "module",
   "private": true,
   "bin": {

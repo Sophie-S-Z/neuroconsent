@@ -136,4 +136,4 @@ A privacy lawyer has not reviewed these rules yet. These need an answer first:
 
 ## License
 
-MIT
+The code is under the [PolyForm Noncommercial License 1.0.0](LICENSE). You may use, change and share it for research, teaching and other noncommercial purposes. Commercial use needs written permission from the author. The IBM Plex fonts keep their SIL Open Font License. Quoted statute text is public law.
